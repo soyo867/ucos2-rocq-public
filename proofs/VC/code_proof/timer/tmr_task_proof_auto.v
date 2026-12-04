@@ -197,10 +197,10 @@ Proof. Admitted.
 Lemma proof_of_OSTmr_Task_partial_solve_wit_28 : OSTmr_Task_partial_solve_wit_28.
 Proof. Admitted.
 
-Lemma proof_of_OSTmr_Task_partial_solve_wit_29 : OSTmr_Task_partial_solve_wit_29.
+Lemma proof_of_OSTmr_Task_partial_solve_wit_29_pure : OSTmr_Task_partial_solve_wit_29_pure.
 Proof. Admitted.
 
-Lemma proof_of_OSTmr_Task_partial_solve_wit_30_pure : OSTmr_Task_partial_solve_wit_30_pure.
+Lemma proof_of_OSTmr_Task_partial_solve_wit_29 : OSTmr_Task_partial_solve_wit_29.
 Proof. Admitted.
 
 Lemma proof_of_OSTmr_Task_partial_solve_wit_30 : OSTmr_Task_partial_solve_wit_30.
@@ -209,10 +209,10 @@ Proof. Admitted.
 Lemma proof_of_OSTmr_Task_partial_solve_wit_31 : OSTmr_Task_partial_solve_wit_31.
 Proof. Admitted.
 
-Lemma proof_of_OSTmr_Task_partial_solve_wit_32 : OSTmr_Task_partial_solve_wit_32.
+Lemma proof_of_OSTmr_Task_partial_solve_wit_32_pure : OSTmr_Task_partial_solve_wit_32_pure.
 Proof. Admitted.
 
-Lemma proof_of_OSTmr_Task_partial_solve_wit_33_pure : OSTmr_Task_partial_solve_wit_33_pure.
+Lemma proof_of_OSTmr_Task_partial_solve_wit_32 : OSTmr_Task_partial_solve_wit_32.
 Proof. Admitted.
 
 Lemma proof_of_OSTmr_Task_partial_solve_wit_33 : OSTmr_Task_partial_solve_wit_33.
@@ -222,8 +222,5 @@ Lemma proof_of_OSTmr_Task_partial_solve_wit_34 : OSTmr_Task_partial_solve_wit_34
 Proof. Admitted.
 
 Lemma proof_of_OSTmr_Task_partial_solve_wit_35 : OSTmr_Task_partial_solve_wit_35.
-Proof. Admitted.
-
-Lemma proof_of_OSTmr_Task_partial_solve_wit_36 : OSTmr_Task_partial_solve_wit_36.
 Proof. Admitted.
 

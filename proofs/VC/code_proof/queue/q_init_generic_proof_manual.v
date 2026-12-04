@@ -11,7 +11,7 @@ From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap.
 Require Import SetsClass.SetsClass. Import SetsNotation.
 From SimpleC.SL Require Import Mem SeparationLogic.
 From Ucos2Verify.VC.code.queue Require Import q_init_generic_goal.
-From Ucos2Verify.VC.code.queue Require Import q_init_generic_proof_auto.
+From Ucos2Verify.VC.code.queue Require Import q_init_generic_proof_auto_checked.
 Require Import Logic.LogicGenerator.demo932.Interface.
 Local Open Scope Z_scope.
 Local Open Scope sets.

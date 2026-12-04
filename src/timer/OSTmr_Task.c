@@ -821,8 +821,10 @@ static  void  OSTmr_Task (void *p_arg)
                         tmr_task_image_read(dispatched, index, TaskArgumentField, callback_argument) &&
                         (function_pointer |= void(void *cb_self, void *cb_arg)
                         With (call_context : OsSchedCallContext) (call_before : tmr_task_scan_world Application)
-                        Require tmr_task_client_status_callback_pre(AppRep, environment, sg, mask, callback_error_address,
-                            function_pointer, timer_pool_addr(sg, index), callback_argument, call_context, call_before, pair(cb_self, cb_arg))
+                        Require data_at(&((OS_TMR *)timer_pool_addr(sg, index))->OSTmrCallbackArg, void *, callback_argument) *
+                            tmr_task_fields_callback_argument_rest(AppRep, environment, sg, mask, callback_error_address,
+                                function_pointer, timer_pool_addr(sg, index), callback_argument, call_context, call_before,
+                                pair(cb_self, cb_arg), &((OS_TMR *)timer_pool_addr(sg, index))->OSTmrCallbackArg)
                         Ensure tmr_task_client_status_callback_post(AppRep, environment, sg, callback, mask, callback_error_address,
                             function_pointer, timer_pool_addr(sg, index), callback_argument, call_context, call_before, pair(cb_self, cb_arg), tt)) * tmr_task_client_clear_status_pend_entry(sg, scan_context, tmr_task_kernel(dispatched)) &&
             tmr_task_current_fields_owned(AppRep, environment, sg, mask, &err, scan_context, dispatched) *
@@ -834,22 +836,8 @@ static  void  OSTmr_Task (void *p_arg)
                     /*@ Given function_pointer callback_argument callback_error_address */
                     /* Only the readable argument view changes. The existing
                      * fields capability remains the source-evidence producer;
-                     * HoareFun_conseq retains all source normal outcomes. */
-                    /*@ (function_pointer |= void(void *cb_self, void *cb_arg)
-                        With (call_context : OsSchedCallContext) (call_before : tmr_task_scan_world Application)
-                        Require tmr_task_client_status_callback_pre(AppRep, environment, sg, mask, callback_error_address,
-                            function_pointer, timer_pool_addr(sg, index), callback_argument, call_context, call_before, pair(cb_self, cb_arg))
-                        Ensure tmr_task_client_status_callback_post(AppRep, environment, sg, callback, mask, callback_error_address,
-                            function_pointer, timer_pool_addr(sg, index), callback_argument, call_context, call_before, pair(cb_self, cb_arg), tt))
-                        which implies
-                        (function_pointer |= void(void *cb_self, void *cb_arg)
-                        With (call_context : OsSchedCallContext) (call_before : tmr_task_scan_world Application)
-                        Require data_at(&((OS_TMR *)timer_pool_addr(sg, index))->OSTmrCallbackArg, void *, callback_argument) *
-                            tmr_task_fields_callback_argument_rest(AppRep, environment, sg, mask, callback_error_address,
-                                function_pointer, timer_pool_addr(sg, index), callback_argument, call_context, call_before,
-                                pair(cb_self, cb_arg), &((OS_TMR *)timer_pool_addr(sg, index))->OSTmrCallbackArg)
-                        Ensure tmr_task_client_status_callback_post(AppRep, environment, sg, callback, mask, callback_error_address,
-                            function_pointer, timer_pool_addr(sg, index), callback_argument, call_context, call_before, pair(cb_self, cb_arg), tt)) */
+                     * HoareFun_conseq retains all source normal outcomes directly
+                     * inside the assertion above. */
                     /*@ tmr_task_profile(sg) &&
             tmr_task_signal_lifetime(critical, sg, os_sched_call_invocation(scan_context), tmr_task_kernel(dispatched)) &&
             tmr_create_c_bindings(sg) &&

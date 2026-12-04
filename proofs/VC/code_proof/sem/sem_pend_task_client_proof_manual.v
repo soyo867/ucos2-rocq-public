@@ -1,6 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
 From Ucos2Verify.VC.code.sem Require Import sem_pend_task_client_goal.
-From Ucos2Verify.VC.code.sem Require Import sem_pend_task_client_proof_auto.
+From Ucos2Verify.VC.code.sem Require Import sem_pend_task_client_proof_auto_checked.
 Require Import Ucos2Verify.lib.stable_glob_vars.
 Require Import Ucos2Verify.lib.ucos2_verify_state_def.
 Require Import Ucos2Verify.lib.ucos2_verify_inv.

@@ -11,7 +11,7 @@ From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap.
 Require Import SetsClass.SetsClass. Import SetsNotation.
 From SimpleC.SL Require Import Mem SeparationLogic.
 From Ucos2Verify.VC.code.queue Require Import q_del_goal.
-From Ucos2Verify.VC.code.queue Require Import q_del_proof_auto.
+From Ucos2Verify.VC.code.queue Require Import q_del_proof_auto_checked.
 Require Import Logic.LogicGenerator.demo932.Interface.
 Local Open Scope Z_scope.
 Local Open Scope sets.
@@ -470,13 +470,13 @@ Proof.
   { unfold q_del_effect; rewrite Hbyte; exists error_codes.OS_ERR_INVALID_OPT, false.
     split; [reflexivity|]; split; [reflexivity|]; split.
     - unfold q_delete_critical; exists initial; split; [exact Hnode|].
-      rewrite (proj2 (Z.eqb_neq _ _) PreH3), (proj2 (Z.eqb_neq _ _) PreH4); auto.
+      rewrite (proj2 (Z.eqb_neq _ _) PreH4), (proj2 (Z.eqb_neq _ _) PreH5); auto.
     - unfold q_del_buffer_release; split; [discriminate|reflexivity]. }
   destruct (q_del_event_layout__recycle_and_protected_errors sg eid Hprofile Heid)
     as [_ [_ [_ Hgrp]]].
   rewrite Hgrp.
   sep_apply_l_atomic (q_post_group_cell_merge sg acquired_2 eid initial Hvalid Hnode).
   Exists active_2 acquired_2.
-  unfold q_del_restore_pre, q_del_buffer_rep; rewrite q_post_masked_equiv; entailer!.
+  unfold q_del_restore_pre, q_del_buffer_rep; rewrite q_post_masked_equiv; entailer!; lia.
 Qed.
 

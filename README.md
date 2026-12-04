@@ -10,7 +10,13 @@
 - `proofs/VC/code_proof/` 函数规格、验证条件和手工证明源文件
 - `config/` 当前验证配置和模型说明
 - `source_variants/` 每个已确认源码问题的补丁与说明
-- `ERRORS_AND_FIXES.md` 缺陷与修复的简要汇总
+- [缺陷与修复索引](ERRORS_AND_FIXES.md)，收录 16 条已修复的 GitHub Issues
+
+## 自动验证条件的证明
+
+2026 年 12 月 4 日，Coq 8.20.1 的联合检查通过了覆盖 122 个 C 函数的 177 个证明入口。这些入口实际使用的 6,651 个自动验证条件全部以 `Qed` 结束，另有 3,591 个手工验证条件。[联合检查入口](proofs/unified_122_complete.v) · [逐入口清单与检查结果](proofs/auto-vc-check.json)
+
+查阅某个函数时，可以从清单的 `entry` 打开完整检查入口，沿 `auto_proof` 查看它实际导入的自动证明。源码树也保留了生成工具的输出和历史配置。
 
 ## 编译前提
 

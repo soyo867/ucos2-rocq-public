@@ -1,7 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 Require Import Coq.micromega.Lia.
 From Ucos2Verify.VC.code.sched Require Import tmr_task_unlock_entry_goal.
-From Ucos2Verify.VC.code.sched Require Import tmr_task_unlock_entry_proof_auto.
+From Ucos2Verify.VC.code.sched Require Import tmr_task_unlock_entry_proof_auto_checked.
 Require Import Ucos2Verify.VC.code.timer.spec.tmr_task_unlock_fields_spec.
 Require Import Ucos2Verify.VC.code.sched.spec.sched_unlock_fields_resource_spec.
 Require Import Ucos2Verify.VC.code.sched.spec.sched_unlock_continuation_spec.

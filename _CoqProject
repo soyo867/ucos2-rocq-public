@@ -1,2 +1,3 @@
 -Q . Ucos2Verify
+-R proofs/lib Ucos2Verify.lib
 -R proofs/VC/code_proof Ucos2Verify.VC.code

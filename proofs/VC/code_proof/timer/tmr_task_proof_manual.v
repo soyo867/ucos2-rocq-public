@@ -1,6 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
 From Ucos2Verify.VC.code.timer Require Import tmr_task_goal.
-From Ucos2Verify.VC.code.timer Require Import tmr_task_proof_auto.
+From Ucos2Verify.VC.code.timer Require Import tmr_task_proof_auto_checked.
 From SimpleC.CoreLang Require Import CTypes.
 Import SimpleCtypeNotations.
 Require Import Ucos2Verify.VC.code.timer.spec.timer_callback_semantics.
@@ -259,10 +259,21 @@ Proof.
   - destruct Hselected as [Hnonnull [body [Hlookup Hevidence]]].
     split; [exact Hnonnull|]. exists body; split; [exact Hlookup|].
     intros call_context call_before.
-    destruct (Hevidence call_context call_before) as [Hhoare Hcoverage].
-    constructor; intros [actual_self actual_argument] frame.
-    + exact (Hhoare (actual_self, actual_argument) frame).
-    + exact (Hcoverage (actual_self, actual_argument) frame).
+    eapply TmrTaskFieldsCallback.HoareFun_conseq with
+      (P := fun '(self, argument) => tmr_task_client_status_callback_pre AppRep environment sg mask
+        (&("err")) (tmr_task_image_value TaskCallbackField dispatch_image) (timer_pool_addr sg index)
+        (tmr_task_image_value TaskArgumentField dispatch_image) call_context call_before (self, argument))
+      (Q := fun '(self, argument) (_ : unit) => tmr_task_client_status_callback_post AppRep environment sg
+        callback mask (&("err")) (tmr_task_image_value TaskCallbackField dispatch_image)
+        (timer_pool_addr sg index) (tmr_task_image_value TaskArgumentField dispatch_image)
+        call_context call_before (self, argument) tt).
+    + intros [self argument].
+      apply tmr_task_fields_callback_argument_pre_closed.
+    + intros [self argument] [] state Hpost; exact Hpost.
+    + destruct (Hevidence call_context call_before) as [Hhoare Hcoverage].
+      constructor; intros [actual_self actual_argument] frame.
+      * exact (Hhoare (actual_self, actual_argument) frame).
+      * exact (Hcoverage (actual_self, actual_argument) frame).
 Qed.
 
 Lemma proof_of_OSTmr_Task_entail_wit_10 : OSTmr_Task_entail_wit_10.
@@ -385,17 +396,17 @@ Proof.
   tmr_task_vc_keep_pure; exact Hdispatched_init.
 Qed.
 
-Lemma proof_of_OSTmr_Task_partial_solve_wit_29_pure : OSTmr_Task_partial_solve_wit_29_pure.
+Lemma proof_of_OSTmr_Task_partial_solve_wit_28_pure : OSTmr_Task_partial_solve_wit_28_pure.
 Proof.
-  unfold OSTmr_Task_partial_solve_wit_29_pure; left.
+  unfold OSTmr_Task_partial_solve_wit_28_pure; left.
   intros Application X argument mask initial initial_context callback sg critical environment AppRep history visited scan_context scan_world cursor index cached tail future dispatched dispatch_image function_pointer callback_argument callback_error_address PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 heap Hheap.
   pose proof (proj2 PreH6) as Hinit.
   tmr_task_vc_keep_pure; exact Hinit.
 Qed.
 
-Lemma proof_of_OSTmr_Task_partial_solve_wit_32_pure : OSTmr_Task_partial_solve_wit_32_pure.
+Lemma proof_of_OSTmr_Task_partial_solve_wit_31_pure : OSTmr_Task_partial_solve_wit_31_pure.
 Proof.
-  unfold OSTmr_Task_partial_solve_wit_32_pure; left.
+  unfold OSTmr_Task_partial_solve_wit_31_pure; left.
   intros Application X argument mask initial initial_context callback sg critical environment AppRep history visited scan_context scan_world cursor index cached tail future dispatched function_pointer callback_argument callback_context callback_world PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 heap Hheap.
   assert (Hspoke : tmr_task_spoke_in_range sg (tmr_task_continuation_spoke sg history))
     by (unfold tmr_task_client_scan_facts in PreH9; tauto).
@@ -403,9 +414,9 @@ Proof.
   tmr_task_vc_keep_pure; exact Hinit.
 Qed.
 
-Lemma proof_of_OSTmr_Task_partial_solve_wit_34_pure : OSTmr_Task_partial_solve_wit_34_pure.
+Lemma proof_of_OSTmr_Task_partial_solve_wit_33_pure : OSTmr_Task_partial_solve_wit_33_pure.
 Proof.
-  unfold OSTmr_Task_partial_solve_wit_34_pure; left.
+  unfold OSTmr_Task_partial_solve_wit_33_pure; left.
   intros Application X argument mask initial initial_context callback sg critical environment AppRep history visited scan_context scan_world cursor PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 heap Hheap.
   assert (Hlayout : kernel_tcb_stack_field_layout sg)
     by (unfold tmr_task_profile in PreH2; tauto).
@@ -755,26 +766,6 @@ Qed.
 Lemma proof_of_OSTmr_Task_which_implies_wit_24 : OSTmr_Task_which_implies_wit_24.
 Proof.
   unfold OSTmr_Task_which_implies_wit_24; left.
-  intros Application mask callback sg environment AppRep index function_pointer callback_argument callback_error_address heap Hheap.
-  destruct Hheap as [Hbase Hcapability]; split; [exact Hbase|].
-  eapply TmrTaskFieldsCallback.func_ptr_spec_mono; [|exact Hcapability].
-  intros body owned Hbody call_context call_before.
-  eapply TmrTaskFieldsCallback.HoareFun_conseq with
-    (P := fun '(self, argument) => tmr_task_client_status_callback_pre AppRep environment sg mask
-      callback_error_address function_pointer (timer_pool_addr sg index)
-      callback_argument call_context call_before (self, argument))
-    (Q := fun '(self, argument) (_ : unit) => tmr_task_client_status_callback_post AppRep environment sg
-      callback mask callback_error_address function_pointer (timer_pool_addr sg index)
-      callback_argument call_context call_before (self, argument) tt).
-  - intros [self argument].
-    apply tmr_task_fields_callback_argument_pre_closed.
-  - intros [self argument] [] state Hpost; exact Hpost.
-  - exact (Hbody call_context call_before).
-Qed.
-
-Lemma proof_of_OSTmr_Task_which_implies_wit_25 : OSTmr_Task_which_implies_wit_25.
-Proof.
-  unfold OSTmr_Task_which_implies_wit_25; left.
   intros Application mask sg critical environment AppRep scan_context index dispatched dispatch_image callback_argument PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 heap Hheap.
   tmr_task_vc_keep_pure.
   rewrite PreH8.
@@ -783,9 +774,9 @@ Proof.
     PreH1 PreH3 PreH5 PreH6 PreH7) heap Hheap).
 Qed.
 
-Lemma proof_of_OSTmr_Task_which_implies_wit_26 : OSTmr_Task_which_implies_wit_26.
+Lemma proof_of_OSTmr_Task_which_implies_wit_25 : OSTmr_Task_which_implies_wit_25.
 Proof.
-  unfold OSTmr_Task_which_implies_wit_26; left.
+  unfold OSTmr_Task_which_implies_wit_25; left.
   intros Application mask sg critical environment AppRep scan_context index dispatched dispatch_image function_pointer callback_argument callback_error_address PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 heap Hheap.
   tmr_task_vc_keep_pure.
   rewrite PreH8.
@@ -796,9 +787,9 @@ Proof.
   - apply tmr_task_fields_profile_enabled; exact PreH2.
 Qed.
 
-Lemma proof_of_OSTmr_Task_which_implies_wit_27 : OSTmr_Task_which_implies_wit_27.
+Lemma proof_of_OSTmr_Task_which_implies_wit_26 : OSTmr_Task_which_implies_wit_26.
 Proof.
-  unfold OSTmr_Task_which_implies_wit_27; left.
+  unfold OSTmr_Task_which_implies_wit_26; left.
   intros Application mask sg environment AppRep history callback_context callback_world PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 heap Hheap.
   tmr_task_vc_keep_pure.
   assert (Hwheel : (&("OSTmrWheelTbl")) = sg.(g_OSTmrWheelTbl))
@@ -816,9 +807,9 @@ Proof.
     PreH1 PreH4 PreH5) heap Hheap).
 Qed.
 
-Lemma proof_of_OSTmr_Task_which_implies_wit_28 : OSTmr_Task_which_implies_wit_28.
+Lemma proof_of_OSTmr_Task_which_implies_wit_27 : OSTmr_Task_which_implies_wit_27.
 Proof.
-  unfold OSTmr_Task_which_implies_wit_28; left.
+  unfold OSTmr_Task_which_implies_wit_27; left.
   intros Application mask sg environment AppRep history callback_context callback_world PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 heap Hheap.
   tmr_task_vc_keep_pure.
   assert (Hwheel : (&("OSTmrWheelTbl")) = sg.(g_OSTmrWheelTbl))
@@ -836,9 +827,9 @@ Proof.
     PreH2 PreH5 PreH6) heap Hheap).
 Qed.
 
-Lemma proof_of_OSTmr_Task_which_implies_wit_29 : OSTmr_Task_which_implies_wit_29.
+Lemma proof_of_OSTmr_Task_which_implies_wit_28 : OSTmr_Task_which_implies_wit_28.
 Proof.
-  unfold OSTmr_Task_which_implies_wit_29; left.
+  unfold OSTmr_Task_which_implies_wit_28; left.
   intros Application mask callback sg critical environment AppRep scan_context scan_world PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 heap Hheap.
   pose proof (proj1 (proj2 (tmr_task_global_addresses_implies_scheduler_addresses
     _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ PreH8))) as Hunlock_addresses.
@@ -854,9 +845,9 @@ Proof.
   split; [exact (conj (proj1 PreH12) Hclients)|exact Hpre].
 Qed.
 
-Lemma proof_of_OSTmr_Task_which_implies_wit_30 : OSTmr_Task_which_implies_wit_30.
+Lemma proof_of_OSTmr_Task_which_implies_wit_29 : OSTmr_Task_which_implies_wit_29.
 Proof.
-  unfold OSTmr_Task_which_implies_wit_30; left.
+  unfold OSTmr_Task_which_implies_wit_29; left.
   intros Application mask sg critical environment AppRep scan_context scan_world unlock_local heap Hheap.
   destruct (tmr_task_fields_entry_post_open Application AppRep environment critical unlock_local
     sg scan_context mask (&("err")) scan_world heap Hheap)
@@ -864,9 +855,9 @@ Proof.
   exists returned, current; tmr_task_vc_keep_pure; exact Howned.
 Qed.
 
-Lemma proof_of_OSTmr_Task_partial_solve_wit_35_pure : OSTmr_Task_partial_solve_wit_35_pure.
+Lemma proof_of_OSTmr_Task_partial_solve_wit_34_pure : OSTmr_Task_partial_solve_wit_34_pure.
 Proof.
-  unfold OSTmr_Task_partial_solve_wit_35_pure; left.
+  unfold OSTmr_Task_partial_solve_wit_34_pure; left.
   intros Application X argument mask initial initial_context callback sg critical environment AppRep
     history visited scan_context scan_world cursor unlock_local
     PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12

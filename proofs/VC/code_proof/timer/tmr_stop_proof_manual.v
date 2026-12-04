@@ -1,6 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
 From Ucos2Verify.VC.code.timer Require Import tmr_stop_goal.
-From Ucos2Verify.VC.code.timer Require Import tmr_stop_proof_auto.
+From Ucos2Verify.VC.code.timer Require Import tmr_stop_proof_auto_checked.
 From SimpleC.CoreLang Require Import CTypes.
 Import SimpleCtypeNotations.
 Require Import Ucos2Verify.VC.code.timer.spec.timer_callback_semantics.

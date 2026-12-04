@@ -11,7 +11,7 @@ From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap.
 Require Import SetsClass.SetsClass. Import SetsNotation.
 From SimpleC.SL Require Import Mem SeparationLogic.
 From Ucos2Verify.VC.code.flag Require Import flag_task_rdy_goal.
-From Ucos2Verify.VC.code.flag Require Import flag_task_rdy_proof_auto.
+From Ucos2Verify.VC.code.flag Require Import flag_task_rdy_proof_auto_checked.
 Require Import Logic.LogicGenerator.demo932.Interface.
 Local Open Scope Z_scope.
 Local Open Scope sets.

@@ -160,14 +160,14 @@ forall (X: ((Z * Z) -> (UCOS2_Verify_State -> Prop))) (choice: Z) (error_addr: Z
 .
 
 Definition OSQDel_safety_wit_9 := 
-forall (X: ((Z * Z) -> (UCOS2_Verify_State -> Prop))) (choice: Z) (error_addr: Z) (pe: Z) (eid: Z) (before: UCOS2_Verify_State) (mask: Z) (caller: TaskResumeCaller) (sg: StableGlobVars) (critical: CriticalRegionResources) (saved_local: (Armv7aContinuation -> Assertion)) (environment: TaskStackCallEnvironment) (acquired: UCOS2_Verify_State) (initial: OSEventAbstractState) (perr: Z) (tasks_waiting: Z) (cpu_sr: Z) (PreH1 : (pe = (event_addr (sg) (eid)))) (PreH2 : (pe <> 0)) (PreH3 : (q_pend_abort_output_address error_addr perr )) (PreH4 : ((q_del_int_nesting (before)) <= 0)) (PreH5 : (tasks_waiting = (q_del_waiting (acquired) (initial)))) (PreH6 : (q_del_safe environment critical sg caller mask pe eid choice before X )) (PreH7 : (q_del_schedule_protocol environment critical sg caller mask pe eid choice before )) (PreH8 : (os_sched_global_addresses sg ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH9 : (( &( "OSQFreeList" ) ) = (g_OSQFreeList (sg)))) (PreH10 : (( &( "OSEventFreeList" ) ) = (g_OSEventFreeList (sg)))) (PreH11 : (0 <> choice)) (PreH12 : (1 <> choice)) ,
-  (q_del_restore_post environment critical saved_local sg caller mask (event_addr (sg) (eid)) eid choice before (event_addr (sg) (eid)) 7 0 QDelNoBuffer )
+forall (X: ((Z * Z) -> (UCOS2_Verify_State -> Prop))) (choice: Z) (error_addr: Z) (pe: Z) (eid: Z) (before: UCOS2_Verify_State) (mask: Z) (caller: TaskResumeCaller) (sg: StableGlobVars) (critical: CriticalRegionResources) (saved_local: (Armv7aContinuation -> Assertion)) (environment: TaskStackCallEnvironment) (acquired: UCOS2_Verify_State) (initial: OSEventAbstractState) (perr: Z) (tasks_waiting: Z) (cpu_sr: Z) (PreH1 : ((choice + 0 ) = choice)) (PreH2 : (pe = (event_addr (sg) (eid)))) (PreH3 : (pe <> 0)) (PreH4 : (q_pend_abort_output_address error_addr perr )) (PreH5 : ((q_del_int_nesting (before)) <= 0)) (PreH6 : (tasks_waiting = (q_del_waiting (acquired) (initial)))) (PreH7 : (q_del_safe environment critical sg caller mask pe eid choice before X )) (PreH8 : (q_del_schedule_protocol environment critical sg caller mask pe eid choice before )) (PreH9 : (os_sched_global_addresses sg ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH10 : (( &( "OSQFreeList" ) ) = (g_OSQFreeList (sg)))) (PreH11 : (( &( "OSEventFreeList" ) ) = (g_OSEventFreeList (sg)))) (PreH12 : (0 <> choice)) (PreH13 : (1 <> choice)) ,
+  (q_del_restore_post environment critical saved_local sg caller mask (event_addr (sg) (eid)) eid (choice + 0 ) before (event_addr (sg) (eid)) 7 0 QDelNoBuffer )
   **  ((( &( "pevent" ) )) # Ptr  |-> pe)
+  **  ((( &( "opt" ) )) # UChar  |-> (choice + 0 ))
   **  ((( &( "tasks_waiting" ) )) # UChar  |-> (q_del_waiting (acquired) (initial)))
   **  ((( &( "cpu_sr" ) )) # UInt  |-> cpu_sr)
   **  (q_del_buffer_rep QDelNoBuffer )
   **  ((( &( "perr" ) )) # Ptr  |-> perr)
-  **  ((( &( "opt" ) )) # UChar  |-> choice)
   **  ((perr) # UChar  |->_)
   **  ((( &( "pq" ) )) # Ptr  |->_)
   **  ((( &( "pevent_return" ) )) # Ptr  |->_)
@@ -574,8 +574,9 @@ forall (X: ((Z * Z) -> (UCOS2_Verify_State -> Prop))) (choice: Z) (error_addr: Z
 .
 
 Definition OSQDel_entail_wit_8_4 := 
-forall (X: ((Z * Z) -> (UCOS2_Verify_State -> Prop))) (choice: Z) (error_addr: Z) (pe: Z) (eid: Z) (before: UCOS2_Verify_State) (mask: Z) (caller: TaskResumeCaller) (sg: StableGlobVars) (critical: CriticalRegionResources) (saved_local: (Armv7aContinuation -> Assertion)) (environment: TaskStackCallEnvironment) (acquired: UCOS2_Verify_State) (initial: OSEventAbstractState) (perr: Z) (tasks_waiting: Z) (cpu_sr: Z) (PreH1 : (pe = (event_addr (sg) (eid)))) (PreH2 : (pe <> 0)) (PreH3 : (q_pend_abort_output_address error_addr perr )) (PreH4 : ((q_del_int_nesting (before)) <= 0)) (PreH5 : (tasks_waiting = (q_del_waiting (acquired) (initial)))) (PreH6 : (q_del_safe environment critical sg caller mask pe eid choice before X )) (PreH7 : (q_del_schedule_protocol environment critical sg caller mask pe eid choice before )) (PreH8 : (os_sched_global_addresses sg ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH9 : (( &( "OSQFreeList" ) ) = (g_OSQFreeList (sg)))) (PreH10 : (( &( "OSEventFreeList" ) ) = (g_OSEventFreeList (sg)))) (PreH11 : (0 <> choice)) (PreH12 : (1 <> choice)) ,
+forall (X: ((Z * Z) -> (UCOS2_Verify_State -> Prop))) (choice: Z) (error_addr: Z) (pe: Z) (eid: Z) (before: UCOS2_Verify_State) (mask: Z) (caller: TaskResumeCaller) (sg: StableGlobVars) (critical: CriticalRegionResources) (saved_local: (Armv7aContinuation -> Assertion)) (environment: TaskStackCallEnvironment) (acquired: UCOS2_Verify_State) (initial: OSEventAbstractState) (perr: Z) (tasks_waiting: Z) (cpu_sr: Z) (PreH1 : ((choice + 0 ) = choice)) (PreH2 : (pe = (event_addr (sg) (eid)))) (PreH3 : (pe <> 0)) (PreH4 : (q_pend_abort_output_address error_addr perr )) (PreH5 : ((q_del_int_nesting (before)) <= 0)) (PreH6 : (tasks_waiting = (q_del_waiting (acquired) (initial)))) (PreH7 : (q_del_safe environment critical sg caller mask pe eid choice before X )) (PreH8 : (q_del_schedule_protocol environment critical sg caller mask pe eid choice before )) (PreH9 : (os_sched_global_addresses sg ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH10 : (( &( "OSQFreeList" ) ) = (g_OSQFreeList (sg)))) (PreH11 : (( &( "OSEventFreeList" ) ) = (g_OSEventFreeList (sg)))) (PreH12 : (0 <> choice)) (PreH13 : (1 <> choice)) ,
   (q_del_finish_context environment critical saved_local sg caller mask pe eid choice before pe 7 )
+  **  ((( &( "opt" ) )) # UChar  |-> (choice + 0 ))
   **  ((( &( "tasks_waiting" ) )) # UChar  |-> (q_del_waiting (acquired) (initial)))
   **  ((( &( "cpu_sr" ) )) # UInt  |-> cpu_sr)
   **  ((perr) # UChar  |-> 7)
@@ -583,7 +584,8 @@ forall (X: ((Z * Z) -> (UCOS2_Verify_State -> Prop))) (choice: Z) (error_addr: Z
   EX (error: Z) ,
   “ (q_pend_abort_output_address error_addr perr ) ” 
   &&  “ (q_del_safe environment critical sg caller mask pe eid choice before X ) ”
-  &&  (q_del_finish_context environment critical saved_local sg caller mask pe eid choice before pe error )
+  &&  ((( &( "opt" ) )) # UChar  |-> choice)
+  **  (q_del_finish_context environment critical saved_local sg caller mask pe eid choice before pe error )
   **  ((perr) # UChar  |-> error)
   **  ((( &( "cpu_sr" ) )) # UInt  |->_)
   **  ((( &( "tasks_waiting" ) )) # UChar  |->_)
@@ -2278,12 +2280,13 @@ forall (X: ((Z * Z) -> (UCOS2_Verify_State -> Prop))) (choice: Z) (error_addr: Z
 .
 
 Definition OSQDel_partial_solve_wit_26 := 
-forall (X: ((Z * Z) -> (UCOS2_Verify_State -> Prop))) (choice: Z) (error_addr: Z) (pe: Z) (eid: Z) (before: UCOS2_Verify_State) (mask: Z) (caller: TaskResumeCaller) (sg: StableGlobVars) (critical: CriticalRegionResources) (saved_local: (Armv7aContinuation -> Assertion)) (environment: TaskStackCallEnvironment) (acquired: UCOS2_Verify_State) (initial: OSEventAbstractState) (perr: Z) (tasks_waiting: Z) (PreH1 : (pe = (event_addr (sg) (eid)))) (PreH2 : (pe <> 0)) (PreH3 : (q_pend_abort_output_address error_addr perr )) (PreH4 : ((q_del_int_nesting (before)) <= 0)) (PreH5 : (tasks_waiting = (q_del_waiting (acquired) (initial)))) (PreH6 : (q_del_safe environment critical sg caller mask pe eid choice before X )) (PreH7 : (q_del_schedule_protocol environment critical sg caller mask pe eid choice before )) (PreH8 : (os_sched_global_addresses sg ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH9 : (( &( "OSQFreeList" ) ) = (g_OSQFreeList (sg)))) (PreH10 : (( &( "OSEventFreeList" ) ) = (g_OSEventFreeList (sg)))) (PreH11 : (0 <> choice)) (PreH12 : (1 <> choice)) ,
-  (q_del_restore_post environment critical saved_local sg caller mask (event_addr (sg) (eid)) eid choice before (event_addr (sg) (eid)) 7 0 QDelNoBuffer )
+forall (X: ((Z * Z) -> (UCOS2_Verify_State -> Prop))) (choice: Z) (error_addr: Z) (pe: Z) (eid: Z) (before: UCOS2_Verify_State) (mask: Z) (caller: TaskResumeCaller) (sg: StableGlobVars) (critical: CriticalRegionResources) (saved_local: (Armv7aContinuation -> Assertion)) (environment: TaskStackCallEnvironment) (acquired: UCOS2_Verify_State) (initial: OSEventAbstractState) (perr: Z) (tasks_waiting: Z) (PreH1 : ((choice + 0 ) = choice)) (PreH2 : (pe = (event_addr (sg) (eid)))) (PreH3 : (pe <> 0)) (PreH4 : (q_pend_abort_output_address error_addr perr )) (PreH5 : ((q_del_int_nesting (before)) <= 0)) (PreH6 : (tasks_waiting = (q_del_waiting (acquired) (initial)))) (PreH7 : (q_del_safe environment critical sg caller mask pe eid choice before X )) (PreH8 : (q_del_schedule_protocol environment critical sg caller mask pe eid choice before )) (PreH9 : (os_sched_global_addresses sg ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH10 : (( &( "OSQFreeList" ) ) = (g_OSQFreeList (sg)))) (PreH11 : (( &( "OSEventFreeList" ) ) = (g_OSEventFreeList (sg)))) (PreH12 : (0 <> choice)) (PreH13 : (1 <> choice)) ,
+  (q_del_restore_post environment critical saved_local sg caller mask (event_addr (sg) (eid)) eid (choice + 0 ) before (event_addr (sg) (eid)) 7 0 QDelNoBuffer )
   **  (q_del_buffer_rep QDelNoBuffer )
   **  ((perr) # UChar  |->_)
 |--
-  “ (pe = (event_addr (sg) (eid))) ” 
+  “ ((choice + 0 ) = choice) ” 
+  &&  “ (pe = (event_addr (sg) (eid))) ” 
   &&  “ (pe <> 0) ” 
   &&  “ (q_pend_abort_output_address error_addr perr ) ” 
   &&  “ ((q_del_int_nesting (before)) <= 0) ” 
@@ -2301,14 +2304,14 @@ forall (X: ((Z * Z) -> (UCOS2_Verify_State -> Prop))) (choice: Z) (error_addr: Z
 .
 
 Definition OSQDel_partial_solve_wit_27_pure := 
-forall (X: ((Z * Z) -> (UCOS2_Verify_State -> Prop))) (choice: Z) (error_addr: Z) (pe: Z) (eid: Z) (before: UCOS2_Verify_State) (mask: Z) (caller: TaskResumeCaller) (sg: StableGlobVars) (critical: CriticalRegionResources) (saved_local: (Armv7aContinuation -> Assertion)) (environment: TaskStackCallEnvironment) (acquired: UCOS2_Verify_State) (initial: OSEventAbstractState) (perr: Z) (tasks_waiting: Z) (cpu_sr: Z) (active: TaskResumeCaller) (acquired_2: UCOS2_Verify_State) (PreH1 : (pe = (event_addr (sg) (eid)))) (PreH2 : (pe <> 0)) (PreH3 : (q_pend_abort_output_address error_addr perr )) (PreH4 : ((q_del_int_nesting (before)) <= 0)) (PreH5 : (tasks_waiting = (q_del_waiting (acquired) (initial)))) (PreH6 : (q_del_safe environment critical sg caller mask pe eid choice before X )) (PreH7 : (q_del_schedule_protocol environment critical sg caller mask pe eid choice before )) (PreH8 : (os_sched_global_addresses sg ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH9 : (( &( "OSQFreeList" ) ) = (g_OSQFreeList (sg)))) (PreH10 : (( &( "OSEventFreeList" ) ) = (g_OSEventFreeList (sg)))) (PreH11 : (0 <> choice)) (PreH12 : (1 <> choice)) ,
+forall (X: ((Z * Z) -> (UCOS2_Verify_State -> Prop))) (choice: Z) (error_addr: Z) (pe: Z) (eid: Z) (before: UCOS2_Verify_State) (mask: Z) (caller: TaskResumeCaller) (sg: StableGlobVars) (critical: CriticalRegionResources) (saved_local: (Armv7aContinuation -> Assertion)) (environment: TaskStackCallEnvironment) (acquired: UCOS2_Verify_State) (initial: OSEventAbstractState) (perr: Z) (tasks_waiting: Z) (cpu_sr: Z) (active: TaskResumeCaller) (acquired_2: UCOS2_Verify_State) (PreH1 : ((choice + 0 ) = choice)) (PreH2 : (pe = (event_addr (sg) (eid)))) (PreH3 : (pe <> 0)) (PreH4 : (q_pend_abort_output_address error_addr perr )) (PreH5 : ((q_del_int_nesting (before)) <= 0)) (PreH6 : (tasks_waiting = (q_del_waiting (acquired) (initial)))) (PreH7 : (q_del_safe environment critical sg caller mask pe eid choice before X )) (PreH8 : (q_del_schedule_protocol environment critical sg caller mask pe eid choice before )) (PreH9 : (os_sched_global_addresses sg ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH10 : (( &( "OSQFreeList" ) ) = (g_OSQFreeList (sg)))) (PreH11 : (( &( "OSEventFreeList" ) ) = (g_OSEventFreeList (sg)))) (PreH12 : (0 <> choice)) (PreH13 : (1 <> choice)) ,
   ((( &( "pevent" ) )) # Ptr  |-> pe)
+  **  ((( &( "opt" ) )) # UChar  |-> (choice + 0 ))
   **  ((( &( "tasks_waiting" ) )) # UChar  |-> (q_del_waiting (acquired) (initial)))
   **  ((( &( "cpu_sr" ) )) # UInt  |-> cpu_sr)
   **  (q_del_restore_pre environment critical saved_local sg caller active mask cpu_sr pe eid choice before acquired_2 acquired_2 pe 7 0 QDelNoBuffer )
   **  (q_del_buffer_rep QDelNoBuffer )
   **  ((( &( "perr" ) )) # Ptr  |-> perr)
-  **  ((( &( "opt" ) )) # UChar  |-> choice)
   **  ((perr) # UChar  |->_)
   **  ((( &( "pq" ) )) # Ptr  |->_)
   **  ((( &( "pevent_return" ) )) # Ptr  |->_)
@@ -2317,12 +2320,13 @@ forall (X: ((Z * Z) -> (UCOS2_Verify_State -> Prop))) (choice: Z) (error_addr: Z
 .
 
 Definition OSQDel_partial_solve_wit_27_aux := 
-forall (X: ((Z * Z) -> (UCOS2_Verify_State -> Prop))) (choice: Z) (error_addr: Z) (pe: Z) (eid: Z) (before: UCOS2_Verify_State) (mask: Z) (caller: TaskResumeCaller) (sg: StableGlobVars) (critical: CriticalRegionResources) (saved_local: (Armv7aContinuation -> Assertion)) (environment: TaskStackCallEnvironment) (acquired: UCOS2_Verify_State) (initial: OSEventAbstractState) (perr: Z) (tasks_waiting: Z) (cpu_sr: Z) (active: TaskResumeCaller) (acquired_2: UCOS2_Verify_State) (PreH1 : (pe = (event_addr (sg) (eid)))) (PreH2 : (pe <> 0)) (PreH3 : (q_pend_abort_output_address error_addr perr )) (PreH4 : ((q_del_int_nesting (before)) <= 0)) (PreH5 : (tasks_waiting = (q_del_waiting (acquired) (initial)))) (PreH6 : (q_del_safe environment critical sg caller mask pe eid choice before X )) (PreH7 : (q_del_schedule_protocol environment critical sg caller mask pe eid choice before )) (PreH8 : (os_sched_global_addresses sg ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH9 : (( &( "OSQFreeList" ) ) = (g_OSQFreeList (sg)))) (PreH10 : (( &( "OSEventFreeList" ) ) = (g_OSEventFreeList (sg)))) (PreH11 : (0 <> choice)) (PreH12 : (1 <> choice)) ,
+forall (X: ((Z * Z) -> (UCOS2_Verify_State -> Prop))) (choice: Z) (error_addr: Z) (pe: Z) (eid: Z) (before: UCOS2_Verify_State) (mask: Z) (caller: TaskResumeCaller) (sg: StableGlobVars) (critical: CriticalRegionResources) (saved_local: (Armv7aContinuation -> Assertion)) (environment: TaskStackCallEnvironment) (acquired: UCOS2_Verify_State) (initial: OSEventAbstractState) (perr: Z) (tasks_waiting: Z) (cpu_sr: Z) (active: TaskResumeCaller) (acquired_2: UCOS2_Verify_State) (PreH1 : ((choice + 0 ) = choice)) (PreH2 : (pe = (event_addr (sg) (eid)))) (PreH3 : (pe <> 0)) (PreH4 : (q_pend_abort_output_address error_addr perr )) (PreH5 : ((q_del_int_nesting (before)) <= 0)) (PreH6 : (tasks_waiting = (q_del_waiting (acquired) (initial)))) (PreH7 : (q_del_safe environment critical sg caller mask pe eid choice before X )) (PreH8 : (q_del_schedule_protocol environment critical sg caller mask pe eid choice before )) (PreH9 : (os_sched_global_addresses sg ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH10 : (( &( "OSQFreeList" ) ) = (g_OSQFreeList (sg)))) (PreH11 : (( &( "OSEventFreeList" ) ) = (g_OSEventFreeList (sg)))) (PreH12 : (0 <> choice)) (PreH13 : (1 <> choice)) ,
   (q_del_restore_pre environment critical saved_local sg caller active mask cpu_sr pe eid choice before acquired_2 acquired_2 pe 7 0 QDelNoBuffer )
   **  (q_del_buffer_rep QDelNoBuffer )
   **  ((perr) # UChar  |->_)
 |--
   “ (cpu_sr = cpu_sr) ” 
+  &&  “ ((choice + 0 ) = choice) ” 
   &&  “ (pe = (event_addr (sg) (eid))) ” 
   &&  “ (pe <> 0) ” 
   &&  “ (q_pend_abort_output_address error_addr perr ) ” 
@@ -2335,7 +2339,7 @@ forall (X: ((Z * Z) -> (UCOS2_Verify_State -> Prop))) (choice: Z) (error_addr: Z
   &&  “ (( &( "OSEventFreeList" ) ) = (g_OSEventFreeList (sg))) ” 
   &&  “ (0 <> choice) ” 
   &&  “ (1 <> choice) ”
-  &&  (q_del_restore_pre environment critical saved_local sg caller active mask cpu_sr (event_addr (sg) (eid)) eid choice before acquired_2 acquired_2 (event_addr (sg) (eid)) 7 0 QDelNoBuffer )
+  &&  (q_del_restore_pre environment critical saved_local sg caller active mask cpu_sr (event_addr (sg) (eid)) eid (choice + 0 ) before acquired_2 acquired_2 (event_addr (sg) (eid)) 7 0 QDelNoBuffer )
   **  (q_del_buffer_rep QDelNoBuffer )
   **  ((perr) # UChar  |->_)
 .
@@ -2356,7 +2360,8 @@ forall (X: ((Z * Z) -> (UCOS2_Verify_State -> Prop))) (choice: Z) (error_addr: Z
   **  ((( &( "pq" ) )) # Ptr  |->_)
   **  ((( &( "pevent_return" ) )) # Ptr  |->_)
 |--
-  “ (pe = (event_addr (sg) (eid))) ” 
+  “ ((choice + 0 ) = (choice + 0 )) ” 
+  &&  “ (pe = (event_addr (sg) (eid))) ” 
   &&  “ (pe <> 0) ” 
   &&  “ (choice <> 0) ” 
   &&  “ (choice <> 1) ” 
@@ -2417,9 +2422,11 @@ forall (X: ((Z * Z) -> (UCOS2_Verify_State -> Prop))) (choice: Z) (error_addr: Z
   ((( &( "pevent" ) )) # Ptr  |-> (event_addr (sg) (eid)))
   **  (q_del_loop_group_context environment critical saved_local sg caller active mask cpu_sr before acquired_2 eid observed initial_2 acquired_2 initial_2 (@nil Z) (q_del_waiting (acquired) (initial)) )
   **  ((&(((event_addr (sg) (eid)))  # "os_event" ->ₛ "OSEventGrp")) # UChar  |-> (q_post_group (acquired_2) (initial_2)))
+  **  ((( &( "opt" ) )) # UChar  |-> choice)
   **  ((perr) # UChar  |->_)
 |--
-  “ (pe = (event_addr (sg) (eid))) ” 
+  “ ((choice + 0 ) = (choice + 0 )) ” 
+  &&  “ (pe = (event_addr (sg) (eid))) ” 
   &&  “ (pe <> 0) ” 
   &&  “ (choice <> 0) ” 
   &&  “ (choice <> 1) ” 
@@ -2438,6 +2445,7 @@ forall (X: ((Z * Z) -> (UCOS2_Verify_State -> Prop))) (choice: Z) (error_addr: Z
   &&  “ (0 <> choice) ” 
   &&  “ (1 <> choice) ”
   &&  ((( &( "pevent" ) )) # Ptr  |-> pe)
+  **  ((( &( "opt" ) )) # UChar  |-> (choice + 0 ))
   **  (q_del_loop_group_context environment critical saved_local sg caller active mask cpu_sr before acquired_2 eid observed initial_2 acquired_2 initial_2 (@nil Z) (q_del_waiting (acquired) (initial)) )
   **  ((&((pe)  # "os_event" ->ₛ "OSEventGrp")) # UChar  |-> (q_post_group (acquired_2) (initial_2)))
   **  ((perr) # UChar  |->_)
@@ -2991,21 +2999,23 @@ forall (choice: Z) (pe: Z) (eid: Z) (before: UCOS2_Verify_State) (mask: Z) (call
 
 Definition OSQDel_which_implies_wit_21 := 
 (
-forall (choice: Z) (pe: Z) (observed: OSEventAbstractState) (eid: Z) (before: UCOS2_Verify_State) (mask: Z) (caller: TaskResumeCaller) (sg: StableGlobVars) (critical: CriticalRegionResources) (saved_local: (Armv7aContinuation -> Assertion)) (environment: TaskStackCallEnvironment) (initial: OSEventAbstractState) (acquired_2: UCOS2_Verify_State) (active_2: TaskResumeCaller) (tasks_waiting: Z) (cpu_sr: Z) (PreH1 : (pe = (event_addr (sg) (eid)))) (PreH2 : (pe <> 0)) (PreH3 : (choice <> 0)) (PreH4 : (choice <> 1)) (PreH5 : (0 <= choice)) (PreH6 : (choice <= 255)) ,
+forall (choice: Z) (pe: Z) (observed: OSEventAbstractState) (eid: Z) (before: UCOS2_Verify_State) (mask: Z) (caller: TaskResumeCaller) (sg: StableGlobVars) (critical: CriticalRegionResources) (saved_local: (Armv7aContinuation -> Assertion)) (environment: TaskStackCallEnvironment) (initial: OSEventAbstractState) (acquired_2: UCOS2_Verify_State) (active_2: TaskResumeCaller) (opt: Z) (tasks_waiting: Z) (cpu_sr: Z) (PreH1 : (opt = (choice + 0 ))) (PreH2 : (pe = (event_addr (sg) (eid)))) (PreH3 : (pe <> 0)) (PreH4 : (choice <> 0)) (PreH5 : (choice <> 1)) (PreH6 : (0 <= choice)) (PreH7 : (choice <= 255)) ,
   (q_del_loop_group_context environment critical saved_local sg caller active_2 mask cpu_sr before acquired_2 eid observed initial acquired_2 initial (@nil Z) tasks_waiting )
   **  ((&((pe)  # "os_event" ->ₛ "OSEventGrp")) # UChar  |-> (q_post_group (acquired_2) (initial)))
 |--
   EX (active: TaskResumeCaller)  (acquired: UCOS2_Verify_State) ,
-  (q_del_restore_pre environment critical saved_local sg caller active mask cpu_sr pe eid choice before acquired acquired pe 7 0 QDelNoBuffer )
+  “ (opt = choice) ”
+  &&  (q_del_restore_pre environment critical saved_local sg caller active mask cpu_sr pe eid choice before acquired acquired pe 7 0 QDelNoBuffer )
   **  (q_del_buffer_rep QDelNoBuffer )
 ) \/
 (
-forall (choice: Z) (pe: Z) (observed: OSEventAbstractState) (eid: Z) (before: UCOS2_Verify_State) (mask: Z) (caller: TaskResumeCaller) (sg: StableGlobVars) (critical: CriticalRegionResources) (saved_local: (Armv7aContinuation -> Assertion)) (environment: TaskStackCallEnvironment) (initial: OSEventAbstractState) (acquired_2: UCOS2_Verify_State) (active_2: TaskResumeCaller) (tasks_waiting: Z) (cpu_sr: Z) (PreH1 : (pe = (event_addr (sg) (eid)))) (PreH2 : (pe <> 0)) (PreH3 : (choice <> 0)) (PreH4 : (choice <> 1)) (PreH5 : (0 <= choice)) (PreH6 : (choice <= 255)) ,
+forall (choice: Z) (pe: Z) (observed: OSEventAbstractState) (eid: Z) (before: UCOS2_Verify_State) (mask: Z) (caller: TaskResumeCaller) (sg: StableGlobVars) (critical: CriticalRegionResources) (saved_local: (Armv7aContinuation -> Assertion)) (environment: TaskStackCallEnvironment) (initial: OSEventAbstractState) (acquired_2: UCOS2_Verify_State) (active_2: TaskResumeCaller) (opt: Z) (tasks_waiting: Z) (cpu_sr: Z) (PreH1 : (opt = (choice + 0 ))) (PreH2 : (pe = (event_addr (sg) (eid)))) (PreH3 : (pe <> 0)) (PreH4 : (choice <> 0)) (PreH5 : (choice <> 1)) (PreH6 : (0 <= choice)) (PreH7 : (choice <= 255)) ,
   (q_del_loop_group_context environment critical saved_local sg caller active_2 mask cpu_sr before acquired_2 eid observed initial acquired_2 initial (@nil Z) tasks_waiting )
   **  ((&((pe)  # "os_event" ->ₛ "OSEventGrp")) # UChar  |-> (q_post_group (acquired_2) (initial)))
 |--
   EX (active: TaskResumeCaller)  (acquired: UCOS2_Verify_State) ,
-  (q_del_restore_pre environment critical saved_local sg caller active mask cpu_sr pe eid choice before acquired acquired pe 7 0 QDelNoBuffer )
+  “ (opt = choice) ”
+  &&  (q_del_restore_pre environment critical saved_local sg caller active mask cpu_sr pe eid choice before acquired acquired pe 7 0 QDelNoBuffer )
   **  (q_del_buffer_rep QDelNoBuffer )
 ).
 

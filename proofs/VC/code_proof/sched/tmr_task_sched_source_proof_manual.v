@@ -51,7 +51,7 @@ Import UCOS2_C_Rules TaskStateDef SchedStateDef ListNotations Monad MonadNotatio
 Local Open Scope Z_scope.
 Local Open Scope sac_scope.
 
-Require Import Ucos2Verify.VC.code.sched.tmr_task_sched_source_proof_auto.
+Require Import Ucos2Verify.VC.code.sched.tmr_task_sched_source_proof_auto_checked.
 Require Import Ucos2Verify.VC.code.sched.spec.sched_task_return_proof_helpers.
 
 Require Import Ucos2Verify.VC.code.flag.spec.flag_pend_entry_control_spec.

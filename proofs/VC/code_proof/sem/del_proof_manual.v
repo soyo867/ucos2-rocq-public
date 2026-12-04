@@ -11,7 +11,7 @@ From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap.
 Require Import SetsClass.SetsClass. Import SetsNotation.
 From SimpleC.SL Require Import Mem SeparationLogic.
 From Ucos2Verify.VC.code.sem Require Import del_goal.
-From Ucos2Verify.VC.code.sem Require Import del_proof_auto.
+From Ucos2Verify.VC.code.sem Require Import del_proof_auto_checked.
 Require Import Logic.LogicGenerator.demo932.Interface.
 Local Open Scope Z_scope.
 Local Open Scope sets.
@@ -436,12 +436,13 @@ Proof.
   unfold sem_del_source_api_loop_group_context at 1; Intros.
   pose proof H as [Hacquire [Hprofile [Heid [Hlayout [Hint [Hwaiting [Hprefix [Hnode [Htype Hvalid]]]]]]]]].
   destruct (sem_del_source_api_event_layout sg eid Hlayout) as [_ [_ [_ Hgrpaddr]]].
-  rewrite PreH1, Hgrpaddr.
+  rewrite PreH2, Hgrpaddr.
   Exists active_2 acquired_2.
+  apply _derivable1_andp_intros; [entailer!; lia|].
   sep_apply_r_atomic (sem_del_source_api_unchanged_restore environment critical saved_local
     sg caller active_2 mask cpu_sr (event_addr sg eid) before acquired_2 eid observed initial tasks_waiting
     choice (event_addr sg eid) 7 eq_refl ltac:(lia) ltac:(lia)
-    (sem_del_critical_invalid_option sg acquired_2 eid initial choice Hnode PreH3 PreH4)).
-  unfold sem_del_source_api_loop_group_context; entailer!.
+    (sem_del_critical_invalid_option sg acquired_2 eid initial choice Hnode PreH4 PreH5)).
+  unfold sem_del_source_api_loop_group_context; entailer!; lia.
 Qed.
 

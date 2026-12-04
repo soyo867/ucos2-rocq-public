@@ -307,13 +307,13 @@ OS_EVENT  *OSMboxDel (OS_EVENT  *pevent,
 
         default:
              /*@ exists (active: TaskResumeCaller) (acquired: UCOS2_Verify_State) (initial: OSEventAbstractState),
-                 pevent == pe && pevent == event_addr(sg, eid) && pevent != 0 && choice != 0 && choice != 1 &&
+                 pevent == pe && opt == choice + 0 && pevent == event_addr(sg, eid) && pevent != 0 && choice != 0 && choice != 1 &&
                  0 <= choice && choice <= 255 &&
                  mbox_del_loop_group_context(environment, critical, saved_local, sg, caller, active, mask, cpu_sr, before, acquired,
                    eid, observed, initial, acquired, initial, nil, tasks_waiting) *
                  data_at(&pevent->OSEventGrp, unsigned char, q_post_group(acquired, initial))
                  which implies exists (active: TaskResumeCaller) (acquired: UCOS2_Verify_State),
-                 pevent == pe && tasks_waiting == tasks_waiting &&
+                 pevent == pe && opt == choice && tasks_waiting == tasks_waiting &&
                  mbox_del_restore_pre(environment, critical, saved_local, sg, caller, active, mask, cpu_sr,
                    pe, eid, choice, before, acquired, acquired, pe, 7, 0) */
              OS_EXIT_CRITICAL();

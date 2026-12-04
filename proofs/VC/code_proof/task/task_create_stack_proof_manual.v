@@ -70,7 +70,7 @@ Proof.
   Intros returned acquired.
   assert (Hbinding : task_create_default_name_binding (LitMap "?") acquired).
   { eapply task_create_default_name_binding_transport; [|eassumption]; tauto. }
-  Exists returned acquired; entailer!; tauto.
+  rewrite !Z.add_0_r; Exists returned acquired; entailer!; tauto.
 Qed.
 
 Lemma proof_of_OSTaskCreate_return_wit_1 : OSTaskCreate_return_wit_1.
@@ -192,10 +192,10 @@ Qed.
 Lemma proof_of_OSTaskCreate_which_implies_wit_2 : OSTaskCreate_which_implies_wit_2.
 Proof.
   left; intros; unfold task_create_continuation_pre, task_create_stack_old_image; Intros.
-  destruct PreH1 as [Hbasic [Htask [Hargument [Htop Hpriority]]]].
+  destruct PreH2 as [Hbasic [Htask [Hargument [Htop Hpriority]]]].
   assert (Hoptions : task_create_options args = 0).
   { unfold task_create_options; rewrite Hbasic; reflexivity. }
-  unfold task_create_stack_arguments; entailer!; tauto.
+  unfold task_create_stack_arguments; entailer!; try lia; tauto.
 Qed.
 
 Lemma proof_of_OSTaskCreate_which_implies_wit_3 : OSTaskCreate_which_implies_wit_3.

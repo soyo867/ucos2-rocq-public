@@ -537,7 +537,8 @@ ALL (call_context: OsSchedCallContext),
 ALL (call_before: (@tmr_task_scan_world Application)),
 HoareFun ([ * void;  * void], void)%ctype
   (fun '(cb_self_pre, cb_arg_pre) =>
-  ((tmr_task_client_status_callback_pre AppRep environment sg mask callback_error_address (tmr_task_image_value (TaskCallbackField) (dispatch_image)) (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) )))
+  (((&(((timer_pool_addr (sg) (index)))  # "os_tmr" ->ₛ "OSTmrCallbackArg")) # Ptr  |-> callback_argument)
+  **  (tmr_task_fields_callback_argument_rest AppRep environment sg mask callback_error_address (tmr_task_image_value (TaskCallbackField) (dispatch_image)) (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) &(((timer_pool_addr (sg) (index)))  # "os_tmr" ->ₛ "OSTmrCallbackArg") )))
   (fun '(cb_self_pre, cb_arg_pre) (_retval : unit) =>
   ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address (tmr_task_image_value (TaskCallbackField) (dispatch_image)) (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) tt )))
   F)))
@@ -557,7 +558,8 @@ ALL (call_context: OsSchedCallContext),
 ALL (call_before: (@tmr_task_scan_world Application)),
 HoareFun ([ * void;  * void], void)%ctype
   (fun '(cb_self_pre, cb_arg_pre) =>
-  ((tmr_task_client_status_callback_pre AppRep environment sg mask callback_error_address (tmr_task_image_value (TaskCallbackField) (dispatch_image)) (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) )))
+  (((&(((timer_pool_addr (sg) (index)))  # "os_tmr" ->ₛ "OSTmrCallbackArg")) # Ptr  |-> callback_argument)
+  **  (tmr_task_fields_callback_argument_rest AppRep environment sg mask callback_error_address (tmr_task_image_value (TaskCallbackField) (dispatch_image)) (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) &(((timer_pool_addr (sg) (index)))  # "os_tmr" ->ₛ "OSTmrCallbackArg") )))
   (fun '(cb_self_pre, cb_arg_pre) (_retval : unit) =>
   ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address (tmr_task_image_value (TaskCallbackField) (dispatch_image)) (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) tt )))
   F)))
@@ -590,7 +592,7 @@ forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCa
   **  (tmr_task_client_status_callback_capabilities AppRep environment critical sg callback mask initial_context initial )
   **  (tmr_task_call_residual )
 &&
-((func_ptr_spec function_pointer (fun F =>
+(func_ptr_spec function_pointer (fun F =>
 ALL (call_context: OsSchedCallContext),
 ALL (call_before: (@tmr_task_scan_world Application)),
 HoareFun ([ * void;  * void], void)%ctype
@@ -599,17 +601,7 @@ HoareFun ([ * void;  * void], void)%ctype
   **  (tmr_task_fields_callback_argument_rest AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) &(((timer_pool_addr (sg) (index)))  # "os_tmr" ->ₛ "OSTmrCallbackArg") )))
   (fun '(cb_self_pre, cb_arg_pre) (_retval : unit) =>
   ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) tt )))
-  F))
-&&
-(func_ptr_spec function_pointer (fun F =>
-ALL (call_context_2: OsSchedCallContext),
-ALL (call_before_2: (@tmr_task_scan_world Application)),
-HoareFun ([ * void;  * void], void)%ctype
-  (fun '(cb_self_pre_2, cb_arg_pre_2) =>
-  ((tmr_task_client_status_callback_pre AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) )))
-  (fun '(cb_self_pre_2, cb_arg_pre_2) (_retval : unit) =>
-  ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) tt )))
-  F))))
+  F)))
 |--
   EX (callback_context: OsSchedCallContext) (callback_world: (@tmr_task_scan_world Application)),
   “ (tmr_task_profile sg ) ”
@@ -640,7 +632,7 @@ forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCa
   **  (tmr_task_client_status_callback_capabilities AppRep environment critical sg callback mask initial_context initial )
   **  (tmr_task_call_residual )
 &&
-((func_ptr_spec function_pointer (fun F =>
+(func_ptr_spec function_pointer (fun F =>
 ALL (call_context: OsSchedCallContext),
 ALL (call_before: (@tmr_task_scan_world Application)),
 HoareFun ([ * void;  * void], void)%ctype
@@ -649,17 +641,7 @@ HoareFun ([ * void;  * void], void)%ctype
   **  (tmr_task_fields_callback_argument_rest AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) &(((timer_pool_addr (sg) (index)))  # "os_tmr" ->ₛ "OSTmrCallbackArg") )))
   (fun '(cb_self_pre, cb_arg_pre) (_retval : unit) =>
   ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) tt )))
-  F))
-&&
-(func_ptr_spec function_pointer (fun F =>
-ALL (call_context_2: OsSchedCallContext),
-ALL (call_before_2: (@tmr_task_scan_world Application)),
-HoareFun ([ * void;  * void], void)%ctype
-  (fun '(cb_self_pre_2, cb_arg_pre_2) =>
-  ((tmr_task_client_status_callback_pre AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) )))
-  (fun '(cb_self_pre_2, cb_arg_pre_2) (_retval : unit) =>
-  ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) tt )))
-  F))))
+  F)))
 |--
   EX (callback_context: OsSchedCallContext) (callback_world: (@tmr_task_scan_world Application)),
   “ (tmr_task_profile sg ) ”
@@ -3378,42 +3360,7 @@ forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCa
 
 Definition OSTmr_Task_partial_solve_wit_27 := OSTmr_Task_partial_solve_wit_27_pure -> OSTmr_Task_partial_solve_wit_27_aux.
 
-Definition OSTmr_Task_partial_solve_wit_28 :=
-forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCallContext) -> ((@tmr_task_scan_world Application) -> Prop))) (argument: Z) (mask: Z) (initial: (@tmr_task_scan_world Application)) (initial_context: OsSchedCallContext) (callback: (((Z * Z) * Z) -> (OsSchedCallContext -> (@ StateRelMonad.M  (@tmr_task_scan_world Application) OsSchedCallContext)))) (sg: StableGlobVars) (critical: CriticalRegionResources) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (history: (@TmrTaskContinuationHistory Application)) (visited: (@list tmr_task_scan_event)) (scan_context: OsSchedCallContext) (scan_world: (@tmr_task_scan_world Application)) (cursor: TimerScanState) (index: Z) (cached: Z) (tail: (@list Z)) (future: TimerScanState) (dispatched: (@tmr_task_scan_world Application)) (dispatch_image: TimerImage) (function_pointer: Z) (callback_argument: Z) (callback_error_address: Z) (PreH1 : (function_pointer = (tmr_task_image_value (TaskCallbackField) (dispatch_image)))) (PreH2 : (callback_argument = (tmr_task_image_value (TaskArgumentField) (dispatch_image)))) (PreH3 : (callback_error_address = ( &( "err" ) ))) (PreH4 : (function_pointer <> 0)) (PreH5 : (tmr_task_callback_dispatch_domain sg function_pointer (timer_pool_addr (sg) (index)) callback_argument dispatched )) (PreH6 : (tmr_task_fields_scan_ready sg dispatched )) (PreH7 : (tmr_task_fields_index_valid sg index )) (PreH8 : (tmr_task_fields_image_at dispatched index dispatch_image )) (PreH9 : (tmr_task_profile sg )) (PreH10 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (dispatched)) )) (PreH11 : (event_table_layout_prop sg )) (PreH12 : (tmr_task_registered_source_coverage (task_stack_call_external (environment)) critical )) (PreH13 : (task_sw_hook_source_binding (task_stack_call_external (environment)) )) (PreH14 : (tmr_task_callback_signal_lifetime sg callback )) (PreH15 : (tmr_create_c_bindings sg )) (PreH16 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH17 : (tmr_task_client_scan_facts environment critical sg mask (tmr_task_framed_effects (callback)) initial_context initial history visited scan_context scan_world cursor X )) (PreH18 : ((timerScanRemaining (cursor)) = (cons (index) (tail)))) (PreH19 : ((timer_scan_advance ((tmr_task_timers (scan_world))) (cursor)) = (Some (future)))) (PreH20 : (tmr_task_image_read scan_world index TaskMatchField (timerTime ((tmr_task_timers (scan_world)))) )) (PreH21 : (tmr_task_dispatch_prepared sg scan_world index cached dispatched )) (PreH22 : (tmr_task_image_read dispatched index TaskCallbackField function_pointer )) (PreH23 : (tmr_task_image_read dispatched index TaskArgumentField callback_argument )) (PreH24 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (dispatched)) )),
-(  (tmr_task_current_fields_owned AppRep environment sg mask ( &( "err" ) ) scan_context dispatched )
-  **  ((( &( "p_arg" ) )) # Ptr  |-> argument)
-  **  ((( &( "ptmr" ) )) # Ptr  |-> (timer_pool_addr (sg) (index)))
-  **  ((( &( "ptmr_next" ) )) # Ptr  |-> cached)
-  **  ((( &( "pfnct" ) )) # Ptr  |-> function_pointer)
-  **  ((( &( "pspoke" ) )) # Ptr  |-> (( &( "OSTmrWheelTbl" ) ) + (( Z.of_nat  ((tmr_task_continuation_spoke (sg) (history)))) * sizeof( "os_tmr_wheel" ))))
-  **  ((( &( "spoke" ) )) # UShort  |-> ( Z.of_nat  ((tmr_task_continuation_spoke (sg) (history)))))
-  **  (tmr_task_client_status_callback_capabilities AppRep environment critical sg callback mask initial_context initial )
-  **  (tmr_task_call_residual )
-&&
-(func_ptr_spec function_pointer (fun F =>
-ALL (call_context_2: OsSchedCallContext),
-ALL (call_before_2: (@tmr_task_scan_world Application)),
-HoareFun ([ * void;  * void], void)%ctype
-  (fun '(cb_self_pre_2, cb_arg_pre_2) =>
-  ((tmr_task_client_status_callback_pre AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) )))
-  (fun '(cb_self_pre_2, cb_arg_pre_2) (_retval : unit) =>
-  ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) tt )))
-  F)))
-|--
-(  TT && emp 
-&&
-(func_ptr_spec function_pointer (fun F =>
-ALL (call_context: OsSchedCallContext),
-ALL (call_before: (@tmr_task_scan_world Application)),
-HoareFun ([ * void;  * void], void)%ctype
-  (fun '(cb_self_pre, cb_arg_pre) =>
-  ((tmr_task_client_status_callback_pre AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) )))
-  (fun '(cb_self_pre, cb_arg_pre) (_retval : unit) =>
-  ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) tt )))
-  F)))
-.
-
-Definition OSTmr_Task_partial_solve_wit_29_pure :=
+Definition OSTmr_Task_partial_solve_wit_28_pure :=
 (
 forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCallContext) -> ((@tmr_task_scan_world Application) -> Prop))) (argument: Z) (mask: Z) (initial: (@tmr_task_scan_world Application)) (initial_context: OsSchedCallContext) (callback: (((Z * Z) * Z) -> (OsSchedCallContext -> (@ StateRelMonad.M  (@tmr_task_scan_world Application) OsSchedCallContext)))) (sg: StableGlobVars) (critical: CriticalRegionResources) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (history: (@TmrTaskContinuationHistory Application)) (visited: (@list tmr_task_scan_event)) (scan_context: OsSchedCallContext) (scan_world: (@tmr_task_scan_world Application)) (cursor: TimerScanState) (index: Z) (cached: Z) (tail: (@list Z)) (future: TimerScanState) (dispatched: (@tmr_task_scan_world Application)) (dispatch_image: TimerImage) (function_pointer: Z) (callback_argument: Z) (callback_error_address: Z) (PreH1 : (function_pointer = (tmr_task_image_value (TaskCallbackField) (dispatch_image)))) (PreH2 : (callback_argument = (tmr_task_image_value (TaskArgumentField) (dispatch_image)))) (PreH3 : (callback_error_address = ( &( "err" ) ))) (PreH4 : (function_pointer <> 0)) (PreH5 : (tmr_task_callback_dispatch_domain sg function_pointer (timer_pool_addr (sg) (index)) callback_argument dispatched )) (PreH6 : (tmr_task_fields_scan_ready sg dispatched )) (PreH7 : (tmr_task_fields_index_valid sg index )) (PreH8 : (tmr_task_fields_image_at dispatched index dispatch_image )) (PreH9 : (tmr_task_profile sg )) (PreH10 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (dispatched)) )) (PreH11 : (event_table_layout_prop sg )) (PreH12 : (tmr_task_registered_source_coverage (task_stack_call_external (environment)) critical )) (PreH13 : (task_sw_hook_source_binding (task_stack_call_external (environment)) )) (PreH14 : (tmr_task_callback_signal_lifetime sg callback )) (PreH15 : (tmr_create_c_bindings sg )) (PreH16 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH17 : (tmr_task_client_scan_facts environment critical sg mask (tmr_task_framed_effects (callback)) initial_context initial history visited scan_context scan_world cursor X )) (PreH18 : ((timerScanRemaining (cursor)) = (cons (index) (tail)))) (PreH19 : ((timer_scan_advance ((tmr_task_timers (scan_world))) (cursor)) = (Some (future)))) (PreH20 : (tmr_task_image_read scan_world index TaskMatchField (timerTime ((tmr_task_timers (scan_world)))) )) (PreH21 : (tmr_task_dispatch_prepared sg scan_world index cached dispatched )) (PreH22 : (tmr_task_image_read dispatched index TaskCallbackField function_pointer )) (PreH23 : (tmr_task_image_read dispatched index TaskArgumentField callback_argument )) (PreH24 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (dispatched)) )),
 (  (tmr_task_current_fields_owned AppRep environment sg mask ( &( "err" ) ) scan_context dispatched )
@@ -3426,7 +3373,7 @@ forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCa
   **  (tmr_task_client_status_callback_capabilities AppRep environment critical sg callback mask initial_context initial )
   **  (tmr_task_call_residual )
 &&
-((func_ptr_spec function_pointer (fun F =>
+(func_ptr_spec function_pointer (fun F =>
 ALL (call_context: OsSchedCallContext),
 ALL (call_before: (@tmr_task_scan_world Application)),
 HoareFun ([ * void;  * void], void)%ctype
@@ -3435,17 +3382,7 @@ HoareFun ([ * void;  * void], void)%ctype
   **  (tmr_task_fields_callback_argument_rest AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) &(((timer_pool_addr (sg) (index)))  # "os_tmr" ->ₛ "OSTmrCallbackArg") )))
   (fun '(cb_self_pre, cb_arg_pre) (_retval : unit) =>
   ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) tt )))
-  F))
-&&
-(func_ptr_spec function_pointer (fun F =>
-ALL (call_context_2: OsSchedCallContext),
-ALL (call_before_2: (@tmr_task_scan_world Application)),
-HoareFun ([ * void;  * void], void)%ctype
-  (fun '(cb_self_pre_2, cb_arg_pre_2) =>
-  ((tmr_task_client_status_callback_pre AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) )))
-  (fun '(cb_self_pre_2, cb_arg_pre_2) (_retval : unit) =>
-  ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) tt )))
-  F))))
+  F)))
 |--
   “ (tmr_task_profile sg ) ”
   &&  “ (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (dispatched)) ) ”
@@ -3469,7 +3406,7 @@ forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCa
   **  (tmr_task_client_status_callback_capabilities AppRep environment critical sg callback mask initial_context initial )
   **  (tmr_task_call_residual )
 &&
-((func_ptr_spec function_pointer (fun F =>
+(func_ptr_spec function_pointer (fun F =>
 ALL (call_context: OsSchedCallContext),
 ALL (call_before: (@tmr_task_scan_world Application)),
 HoareFun ([ * void;  * void], void)%ctype
@@ -3478,22 +3415,12 @@ HoareFun ([ * void;  * void], void)%ctype
   **  (tmr_task_fields_callback_argument_rest AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) &(((timer_pool_addr (sg) (index)))  # "os_tmr" ->ₛ "OSTmrCallbackArg") )))
   (fun '(cb_self_pre, cb_arg_pre) (_retval : unit) =>
   ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) tt )))
-  F))
-&&
-(func_ptr_spec function_pointer (fun F =>
-ALL (call_context_2: OsSchedCallContext),
-ALL (call_before_2: (@tmr_task_scan_world Application)),
-HoareFun ([ * void;  * void], void)%ctype
-  (fun '(cb_self_pre_2, cb_arg_pre_2) =>
-  ((tmr_task_client_status_callback_pre AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) )))
-  (fun '(cb_self_pre_2, cb_arg_pre_2) (_retval : unit) =>
-  ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) tt )))
-  F))))
+  F)))
 |--
   “ (timer_api_initialized (tmr_task_timers (dispatched)) ) ”
 ).
 
-Definition OSTmr_Task_partial_solve_wit_29_pure_split_goal_1 :=
+Definition OSTmr_Task_partial_solve_wit_28_pure_split_goal_1 :=
 forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCallContext) -> ((@tmr_task_scan_world Application) -> Prop))) (argument: Z) (mask: Z) (initial: (@tmr_task_scan_world Application)) (initial_context: OsSchedCallContext) (callback: (((Z * Z) * Z) -> (OsSchedCallContext -> (@ StateRelMonad.M  (@tmr_task_scan_world Application) OsSchedCallContext)))) (sg: StableGlobVars) (critical: CriticalRegionResources) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (history: (@TmrTaskContinuationHistory Application)) (visited: (@list tmr_task_scan_event)) (scan_context: OsSchedCallContext) (scan_world: (@tmr_task_scan_world Application)) (cursor: TimerScanState) (index: Z) (cached: Z) (tail: (@list Z)) (future: TimerScanState) (dispatched: (@tmr_task_scan_world Application)) (dispatch_image: TimerImage) (function_pointer: Z) (callback_argument: Z) (callback_error_address: Z) (PreH1 : (function_pointer = (tmr_task_image_value (TaskCallbackField) (dispatch_image)))) (PreH2 : (callback_argument = (tmr_task_image_value (TaskArgumentField) (dispatch_image)))) (PreH3 : (callback_error_address = ( &( "err" ) ))) (PreH4 : (function_pointer <> 0)) (PreH5 : (tmr_task_callback_dispatch_domain sg function_pointer (timer_pool_addr (sg) (index)) callback_argument dispatched )) (PreH6 : (tmr_task_fields_scan_ready sg dispatched )) (PreH7 : (tmr_task_fields_index_valid sg index )) (PreH8 : (tmr_task_fields_image_at dispatched index dispatch_image )) (PreH9 : (tmr_task_profile sg )) (PreH10 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (dispatched)) )) (PreH11 : (event_table_layout_prop sg )) (PreH12 : (tmr_task_registered_source_coverage (task_stack_call_external (environment)) critical )) (PreH13 : (task_sw_hook_source_binding (task_stack_call_external (environment)) )) (PreH14 : (tmr_task_callback_signal_lifetime sg callback )) (PreH15 : (tmr_create_c_bindings sg )) (PreH16 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH17 : (tmr_task_client_scan_facts environment critical sg mask (tmr_task_framed_effects (callback)) initial_context initial history visited scan_context scan_world cursor X )) (PreH18 : ((timerScanRemaining (cursor)) = (cons (index) (tail)))) (PreH19 : ((timer_scan_advance ((tmr_task_timers (scan_world))) (cursor)) = (Some (future)))) (PreH20 : (tmr_task_image_read scan_world index TaskMatchField (timerTime ((tmr_task_timers (scan_world)))) )) (PreH21 : (tmr_task_dispatch_prepared sg scan_world index cached dispatched )) (PreH22 : (tmr_task_image_read dispatched index TaskCallbackField function_pointer )) (PreH23 : (tmr_task_image_read dispatched index TaskArgumentField callback_argument )) (PreH24 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (dispatched)) )),
 (  (tmr_task_current_fields_owned AppRep environment sg mask ( &( "err" ) ) scan_context dispatched )
   **  ((( &( "p_arg" ) )) # Ptr  |-> argument)
@@ -3505,7 +3432,7 @@ forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCa
   **  (tmr_task_client_status_callback_capabilities AppRep environment critical sg callback mask initial_context initial )
   **  (tmr_task_call_residual )
 &&
-((func_ptr_spec function_pointer (fun F =>
+(func_ptr_spec function_pointer (fun F =>
 ALL (call_context: OsSchedCallContext),
 ALL (call_before: (@tmr_task_scan_world Application)),
 HoareFun ([ * void;  * void], void)%ctype
@@ -3514,28 +3441,18 @@ HoareFun ([ * void;  * void], void)%ctype
   **  (tmr_task_fields_callback_argument_rest AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) &(((timer_pool_addr (sg) (index)))  # "os_tmr" ->ₛ "OSTmrCallbackArg") )))
   (fun '(cb_self_pre, cb_arg_pre) (_retval : unit) =>
   ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) tt )))
-  F))
-&&
-(func_ptr_spec function_pointer (fun F =>
-ALL (call_context_2: OsSchedCallContext),
-ALL (call_before_2: (@tmr_task_scan_world Application)),
-HoareFun ([ * void;  * void], void)%ctype
-  (fun '(cb_self_pre_2, cb_arg_pre_2) =>
-  ((tmr_task_client_status_callback_pre AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) )))
-  (fun '(cb_self_pre_2, cb_arg_pre_2) (_retval : unit) =>
-  ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) tt )))
-  F))))
+  F)))
 |--
   “ (timer_api_initialized (tmr_task_timers (dispatched)) ) ”
 .
 
-Definition OSTmr_Task_partial_solve_wit_29_aux :=
+Definition OSTmr_Task_partial_solve_wit_28_aux :=
 forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCallContext) -> ((@tmr_task_scan_world Application) -> Prop))) (mask: Z) (initial: (@tmr_task_scan_world Application)) (initial_context: OsSchedCallContext) (callback: (((Z * Z) * Z) -> (OsSchedCallContext -> (@ StateRelMonad.M  (@tmr_task_scan_world Application) OsSchedCallContext)))) (sg: StableGlobVars) (critical: CriticalRegionResources) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (history: (@TmrTaskContinuationHistory Application)) (visited: (@list tmr_task_scan_event)) (scan_context: OsSchedCallContext) (scan_world: (@tmr_task_scan_world Application)) (cursor: TimerScanState) (index: Z) (cached: Z) (tail: (@list Z)) (future: TimerScanState) (dispatched: (@tmr_task_scan_world Application)) (dispatch_image: TimerImage) (function_pointer: Z) (callback_argument: Z) (callback_error_address: Z) (PreH1 : (function_pointer = (tmr_task_image_value (TaskCallbackField) (dispatch_image)))) (PreH2 : (callback_argument = (tmr_task_image_value (TaskArgumentField) (dispatch_image)))) (PreH3 : (callback_error_address = ( &( "err" ) ))) (PreH4 : (function_pointer <> 0)) (PreH5 : (tmr_task_callback_dispatch_domain sg function_pointer (timer_pool_addr (sg) (index)) callback_argument dispatched )) (PreH6 : (tmr_task_fields_scan_ready sg dispatched )) (PreH7 : (tmr_task_fields_index_valid sg index )) (PreH8 : (tmr_task_fields_image_at dispatched index dispatch_image )) (PreH9 : (tmr_task_profile sg )) (PreH10 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (dispatched)) )) (PreH11 : (event_table_layout_prop sg )) (PreH12 : (tmr_task_registered_source_coverage (task_stack_call_external (environment)) critical )) (PreH13 : (task_sw_hook_source_binding (task_stack_call_external (environment)) )) (PreH14 : (tmr_task_callback_signal_lifetime sg callback )) (PreH15 : (tmr_create_c_bindings sg )) (PreH16 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH17 : (tmr_task_client_scan_facts environment critical sg mask (tmr_task_framed_effects (callback)) initial_context initial history visited scan_context scan_world cursor X )) (PreH18 : ((timerScanRemaining (cursor)) = (cons (index) (tail)))) (PreH19 : ((timer_scan_advance ((tmr_task_timers (scan_world))) (cursor)) = (Some (future)))) (PreH20 : (tmr_task_image_read scan_world index TaskMatchField (timerTime ((tmr_task_timers (scan_world)))) )) (PreH21 : (tmr_task_dispatch_prepared sg scan_world index cached dispatched )) (PreH22 : (tmr_task_image_read dispatched index TaskCallbackField function_pointer )) (PreH23 : (tmr_task_image_read dispatched index TaskArgumentField callback_argument )) (PreH24 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (dispatched)) )),
 (  (tmr_task_current_fields_owned AppRep environment sg mask ( &( "err" ) ) scan_context dispatched )
   **  (tmr_task_client_status_callback_capabilities AppRep environment critical sg callback mask initial_context initial )
   **  (tmr_task_call_residual )
 &&
-((func_ptr_spec function_pointer (fun F =>
+(func_ptr_spec function_pointer (fun F =>
 ALL (call_context: OsSchedCallContext),
 ALL (call_before: (@tmr_task_scan_world Application)),
 HoareFun ([ * void;  * void], void)%ctype
@@ -3544,17 +3461,7 @@ HoareFun ([ * void;  * void], void)%ctype
   **  (tmr_task_fields_callback_argument_rest AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) &(((timer_pool_addr (sg) (index)))  # "os_tmr" ->ₛ "OSTmrCallbackArg") )))
   (fun '(cb_self_pre, cb_arg_pre) (_retval : unit) =>
   ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) tt )))
-  F))
-&&
-(func_ptr_spec function_pointer (fun F =>
-ALL (call_context_2: OsSchedCallContext),
-ALL (call_before_2: (@tmr_task_scan_world Application)),
-HoareFun ([ * void;  * void], void)%ctype
-  (fun '(cb_self_pre_2, cb_arg_pre_2) =>
-  ((tmr_task_client_status_callback_pre AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) )))
-  (fun '(cb_self_pre_2, cb_arg_pre_2) (_retval : unit) =>
-  ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) tt )))
-  F))))
+  F)))
 |--
 (  “ (tmr_task_profile sg ) ”
   &&  “ (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (dispatched)) ) ”
@@ -3593,7 +3500,7 @@ HoareFun ([ * void;  * void], void)%ctype
   **  (tmr_task_client_status_callback_capabilities AppRep environment critical sg callback mask initial_context initial )
   **  (tmr_task_call_residual )
 &&
-((func_ptr_spec function_pointer (fun F =>
+(func_ptr_spec function_pointer (fun F =>
 ALL (call_context: OsSchedCallContext),
 ALL (call_before: (@tmr_task_scan_world Application)),
 HoareFun ([ * void;  * void], void)%ctype
@@ -3602,22 +3509,12 @@ HoareFun ([ * void;  * void], void)%ctype
   **  (tmr_task_fields_callback_argument_rest AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) &(((timer_pool_addr (sg) (index)))  # "os_tmr" ->ₛ "OSTmrCallbackArg") )))
   (fun '(cb_self_pre, cb_arg_pre) (_retval : unit) =>
   ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) tt )))
-  F))
-&&
-(func_ptr_spec function_pointer (fun F =>
-ALL (call_context_2: OsSchedCallContext),
-ALL (call_before_2: (@tmr_task_scan_world Application)),
-HoareFun ([ * void;  * void], void)%ctype
-  (fun '(cb_self_pre_2, cb_arg_pre_2) =>
-  ((tmr_task_client_status_callback_pre AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) )))
-  (fun '(cb_self_pre_2, cb_arg_pre_2) (_retval : unit) =>
-  ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) tt )))
-  F))))
+  F)))
 .
 
-Definition OSTmr_Task_partial_solve_wit_29 := OSTmr_Task_partial_solve_wit_29_pure -> OSTmr_Task_partial_solve_wit_29_aux.
+Definition OSTmr_Task_partial_solve_wit_28 := OSTmr_Task_partial_solve_wit_28_pure -> OSTmr_Task_partial_solve_wit_28_aux.
 
-Definition OSTmr_Task_partial_solve_wit_30_pure :=
+Definition OSTmr_Task_partial_solve_wit_29_pure :=
 forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCallContext) -> ((@tmr_task_scan_world Application) -> Prop))) (argument: Z) (mask: Z) (initial: (@tmr_task_scan_world Application)) (initial_context: OsSchedCallContext) (callback: (((Z * Z) * Z) -> (OsSchedCallContext -> (@ StateRelMonad.M  (@tmr_task_scan_world Application) OsSchedCallContext)))) (sg: StableGlobVars) (critical: CriticalRegionResources) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (history: (@TmrTaskContinuationHistory Application)) (visited: (@list tmr_task_scan_event)) (scan_context: OsSchedCallContext) (scan_world: (@tmr_task_scan_world Application)) (cursor: TimerScanState) (index: Z) (cached: Z) (tail: (@list Z)) (future: TimerScanState) (dispatched: (@tmr_task_scan_world Application)) (dispatch_image: TimerImage) (function_pointer: Z) (callback_argument: Z) (callback_error_address: Z) (PreH1 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (dispatched)) )) (PreH2 : (tmr_task_profile sg )) (PreH3 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (dispatched)) )) (PreH4 : (tmr_create_c_bindings sg )) (PreH5 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH6 : (timer_api_initialized (tmr_task_timers (dispatched)) )) (PreH7 : (tmr_task_fields_index_valid sg index )) (PreH8 : (tmr_task_fields_image_at dispatched index dispatch_image )) (PreH9 : (callback_argument = (tmr_task_image_value (TaskArgumentField) (dispatch_image)))) (PreH10 : (function_pointer = (tmr_task_image_value (TaskCallbackField) (dispatch_image)))) (PreH11 : (callback_argument = (tmr_task_image_value (TaskArgumentField) (dispatch_image)))) (PreH12 : (callback_error_address = ( &( "err" ) ))) (PreH13 : (function_pointer <> 0)) (PreH14 : (tmr_task_callback_dispatch_domain sg function_pointer (timer_pool_addr (sg) (index)) callback_argument dispatched )) (PreH15 : (tmr_task_fields_scan_ready sg dispatched )) (PreH16 : (tmr_task_fields_index_valid sg index )) (PreH17 : (tmr_task_fields_image_at dispatched index dispatch_image )) (PreH18 : (tmr_task_profile sg )) (PreH19 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (dispatched)) )) (PreH20 : (event_table_layout_prop sg )) (PreH21 : (tmr_task_registered_source_coverage (task_stack_call_external (environment)) critical )) (PreH22 : (task_sw_hook_source_binding (task_stack_call_external (environment)) )) (PreH23 : (tmr_task_callback_signal_lifetime sg callback )) (PreH24 : (tmr_create_c_bindings sg )) (PreH25 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH26 : (tmr_task_client_scan_facts environment critical sg mask (tmr_task_framed_effects (callback)) initial_context initial history visited scan_context scan_world cursor X )) (PreH27 : ((timerScanRemaining (cursor)) = (cons (index) (tail)))) (PreH28 : ((timer_scan_advance ((tmr_task_timers (scan_world))) (cursor)) = (Some (future)))) (PreH29 : (tmr_task_image_read scan_world index TaskMatchField (timerTime ((tmr_task_timers (scan_world)))) )) (PreH30 : (tmr_task_dispatch_prepared sg scan_world index cached dispatched )) (PreH31 : (tmr_task_image_read dispatched index TaskCallbackField function_pointer )) (PreH32 : (tmr_task_image_read dispatched index TaskArgumentField callback_argument )) (PreH33 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (dispatched)) )),
 (  ((&(((timer_pool_addr (sg) (index)))  # "os_tmr" ->ₛ "OSTmrCallbackArg")) # Ptr  |-> callback_argument)
   **  (tmr_task_fields_image_rest AppRep environment sg mask ( &( "err" ) ) scan_context dispatched index dispatch_image TaskArgumentField )
@@ -3630,7 +3527,7 @@ forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCa
   **  (tmr_task_client_status_callback_capabilities AppRep environment critical sg callback mask initial_context initial )
   **  (tmr_task_call_residual )
 &&
-((func_ptr_spec function_pointer (fun F =>
+(func_ptr_spec function_pointer (fun F =>
 ALL (call_context: OsSchedCallContext),
 ALL (call_before: (@tmr_task_scan_world Application)),
 HoareFun ([ * void;  * void], void)%ctype
@@ -3639,17 +3536,7 @@ HoareFun ([ * void;  * void], void)%ctype
   **  (tmr_task_fields_callback_argument_rest AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) &(((timer_pool_addr (sg) (index)))  # "os_tmr" ->ₛ "OSTmrCallbackArg") )))
   (fun '(cb_self_pre, cb_arg_pre) (_retval : unit) =>
   ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) tt )))
-  F))
-&&
-(func_ptr_spec function_pointer (fun F =>
-ALL (call_context_2: OsSchedCallContext),
-ALL (call_before_2: (@tmr_task_scan_world Application)),
-HoareFun ([ * void;  * void], void)%ctype
-  (fun '(cb_self_pre_2, cb_arg_pre_2) =>
-  ((tmr_task_client_status_callback_pre AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) )))
-  (fun '(cb_self_pre_2, cb_arg_pre_2) (_retval : unit) =>
-  ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) tt )))
-  F))))
+  F)))
 |--
   “ (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (dispatched)) ) ”
   &&  “ (tmr_task_profile sg ) ”
@@ -3663,14 +3550,14 @@ HoareFun ([ * void;  * void], void)%ctype
   &&  “ (tmr_task_fields_scan_ready sg dispatched ) ”
 .
 
-Definition OSTmr_Task_partial_solve_wit_30_aux :=
+Definition OSTmr_Task_partial_solve_wit_29_aux :=
 forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCallContext) -> ((@tmr_task_scan_world Application) -> Prop))) (mask: Z) (initial: (@tmr_task_scan_world Application)) (initial_context: OsSchedCallContext) (callback: (((Z * Z) * Z) -> (OsSchedCallContext -> (@ StateRelMonad.M  (@tmr_task_scan_world Application) OsSchedCallContext)))) (sg: StableGlobVars) (critical: CriticalRegionResources) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (history: (@TmrTaskContinuationHistory Application)) (visited: (@list tmr_task_scan_event)) (scan_context: OsSchedCallContext) (scan_world: (@tmr_task_scan_world Application)) (cursor: TimerScanState) (index: Z) (cached: Z) (tail: (@list Z)) (future: TimerScanState) (dispatched: (@tmr_task_scan_world Application)) (dispatch_image: TimerImage) (function_pointer: Z) (callback_argument: Z) (callback_error_address: Z) (PreH1 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (dispatched)) )) (PreH2 : (tmr_task_profile sg )) (PreH3 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (dispatched)) )) (PreH4 : (tmr_create_c_bindings sg )) (PreH5 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH6 : (timer_api_initialized (tmr_task_timers (dispatched)) )) (PreH7 : (tmr_task_fields_index_valid sg index )) (PreH8 : (tmr_task_fields_image_at dispatched index dispatch_image )) (PreH9 : (callback_argument = (tmr_task_image_value (TaskArgumentField) (dispatch_image)))) (PreH10 : (function_pointer = (tmr_task_image_value (TaskCallbackField) (dispatch_image)))) (PreH11 : (callback_argument = (tmr_task_image_value (TaskArgumentField) (dispatch_image)))) (PreH12 : (callback_error_address = ( &( "err" ) ))) (PreH13 : (function_pointer <> 0)) (PreH14 : (tmr_task_callback_dispatch_domain sg function_pointer (timer_pool_addr (sg) (index)) callback_argument dispatched )) (PreH15 : (tmr_task_fields_scan_ready sg dispatched )) (PreH16 : (tmr_task_fields_index_valid sg index )) (PreH17 : (tmr_task_fields_image_at dispatched index dispatch_image )) (PreH18 : (tmr_task_profile sg )) (PreH19 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (dispatched)) )) (PreH20 : (event_table_layout_prop sg )) (PreH21 : (tmr_task_registered_source_coverage (task_stack_call_external (environment)) critical )) (PreH22 : (task_sw_hook_source_binding (task_stack_call_external (environment)) )) (PreH23 : (tmr_task_callback_signal_lifetime sg callback )) (PreH24 : (tmr_create_c_bindings sg )) (PreH25 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH26 : (tmr_task_client_scan_facts environment critical sg mask (tmr_task_framed_effects (callback)) initial_context initial history visited scan_context scan_world cursor X )) (PreH27 : ((timerScanRemaining (cursor)) = (cons (index) (tail)))) (PreH28 : ((timer_scan_advance ((tmr_task_timers (scan_world))) (cursor)) = (Some (future)))) (PreH29 : (tmr_task_image_read scan_world index TaskMatchField (timerTime ((tmr_task_timers (scan_world)))) )) (PreH30 : (tmr_task_dispatch_prepared sg scan_world index cached dispatched )) (PreH31 : (tmr_task_image_read dispatched index TaskCallbackField function_pointer )) (PreH32 : (tmr_task_image_read dispatched index TaskArgumentField callback_argument )) (PreH33 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (dispatched)) )),
 (  ((&(((timer_pool_addr (sg) (index)))  # "os_tmr" ->ₛ "OSTmrCallbackArg")) # Ptr  |-> callback_argument)
   **  (tmr_task_fields_image_rest AppRep environment sg mask ( &( "err" ) ) scan_context dispatched index dispatch_image TaskArgumentField )
   **  (tmr_task_client_status_callback_capabilities AppRep environment critical sg callback mask initial_context initial )
   **  (tmr_task_call_residual )
 &&
-((func_ptr_spec function_pointer (fun F =>
+(func_ptr_spec function_pointer (fun F =>
 ALL (call_context: OsSchedCallContext),
 ALL (call_before: (@tmr_task_scan_world Application)),
 HoareFun ([ * void;  * void], void)%ctype
@@ -3679,17 +3566,7 @@ HoareFun ([ * void;  * void], void)%ctype
   **  (tmr_task_fields_callback_argument_rest AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) &(((timer_pool_addr (sg) (index)))  # "os_tmr" ->ₛ "OSTmrCallbackArg") )))
   (fun '(cb_self_pre, cb_arg_pre) (_retval : unit) =>
   ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) tt )))
-  F))
-&&
-(func_ptr_spec function_pointer (fun F =>
-ALL (call_context_2: OsSchedCallContext),
-ALL (call_before_2: (@tmr_task_scan_world Application)),
-HoareFun ([ * void;  * void], void)%ctype
-  (fun '(cb_self_pre_2, cb_arg_pre_2) =>
-  ((tmr_task_client_status_callback_pre AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) )))
-  (fun '(cb_self_pre_2, cb_arg_pre_2) (_retval : unit) =>
-  ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) tt )))
-  F))))
+  F)))
 |--
 (  “ (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (dispatched)) ) ”
   &&  “ (tmr_task_profile sg ) ”
@@ -3739,7 +3616,7 @@ HoareFun ([ * void;  * void], void)%ctype
   **  (tmr_task_client_status_callback_capabilities AppRep environment critical sg callback mask initial_context initial )
   **  (tmr_task_call_residual )
 &&
-((func_ptr_spec function_pointer (fun F =>
+(func_ptr_spec function_pointer (fun F =>
 ALL (call_context: OsSchedCallContext),
 ALL (call_before: (@tmr_task_scan_world Application)),
 HoareFun ([ * void;  * void], void)%ctype
@@ -3748,29 +3625,19 @@ HoareFun ([ * void;  * void], void)%ctype
   **  (tmr_task_fields_callback_argument_rest AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) &(((timer_pool_addr (sg) (index)))  # "os_tmr" ->ₛ "OSTmrCallbackArg") )))
   (fun '(cb_self_pre, cb_arg_pre) (_retval : unit) =>
   ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) tt )))
-  F))
-&&
-(func_ptr_spec function_pointer (fun F =>
-ALL (call_context_2: OsSchedCallContext),
-ALL (call_before_2: (@tmr_task_scan_world Application)),
-HoareFun ([ * void;  * void], void)%ctype
-  (fun '(cb_self_pre_2, cb_arg_pre_2) =>
-  ((tmr_task_client_status_callback_pre AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) )))
-  (fun '(cb_self_pre_2, cb_arg_pre_2) (_retval : unit) =>
-  ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) tt )))
-  F))))
+  F)))
 .
 
-Definition OSTmr_Task_partial_solve_wit_30 := OSTmr_Task_partial_solve_wit_30_pure -> OSTmr_Task_partial_solve_wit_30_aux.
+Definition OSTmr_Task_partial_solve_wit_29 := OSTmr_Task_partial_solve_wit_29_pure -> OSTmr_Task_partial_solve_wit_29_aux.
 
-Definition OSTmr_Task_partial_solve_wit_31 :=
+Definition OSTmr_Task_partial_solve_wit_30 :=
 forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCallContext) -> ((@tmr_task_scan_world Application) -> Prop))) (mask: Z) (initial: (@tmr_task_scan_world Application)) (initial_context: OsSchedCallContext) (callback: (((Z * Z) * Z) -> (OsSchedCallContext -> (@ StateRelMonad.M  (@tmr_task_scan_world Application) OsSchedCallContext)))) (sg: StableGlobVars) (critical: CriticalRegionResources) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (history: (@TmrTaskContinuationHistory Application)) (visited: (@list tmr_task_scan_event)) (scan_context: OsSchedCallContext) (scan_world: (@tmr_task_scan_world Application)) (cursor: TimerScanState) (index: Z) (cached: Z) (tail: (@list Z)) (future: TimerScanState) (dispatched: (@tmr_task_scan_world Application)) (dispatch_image: TimerImage) (function_pointer: Z) (callback_argument: Z) (callback_error_address: Z) (PreH1 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (dispatched)) )) (PreH2 : (tmr_task_profile sg )) (PreH3 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (dispatched)) )) (PreH4 : (tmr_create_c_bindings sg )) (PreH5 : (tmr_task_fields_index_valid sg index )) (PreH6 : (tmr_task_fields_image_at dispatched index dispatch_image )) (PreH7 : (callback_argument = (tmr_task_image_value (TaskArgumentField) (dispatch_image)))) (PreH8 : (callback_error_address = ( &( "err" ) ))) (PreH9 : (tmr_task_callback_dispatch_domain sg function_pointer (timer_pool_addr (sg) (index)) callback_argument dispatched )) (PreH10 : (tmr_task_fields_scan_ready sg dispatched )) (PreH11 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (dispatched)) )) (PreH12 : (tmr_task_profile sg )) (PreH13 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (dispatched)) )) (PreH14 : (tmr_create_c_bindings sg )) (PreH15 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH16 : (timer_api_initialized (tmr_task_timers (dispatched)) )) (PreH17 : (tmr_task_fields_index_valid sg index )) (PreH18 : (tmr_task_fields_image_at dispatched index dispatch_image )) (PreH19 : (callback_argument = (tmr_task_image_value (TaskArgumentField) (dispatch_image)))) (PreH20 : (function_pointer = (tmr_task_image_value (TaskCallbackField) (dispatch_image)))) (PreH21 : (callback_argument = (tmr_task_image_value (TaskArgumentField) (dispatch_image)))) (PreH22 : (callback_error_address = ( &( "err" ) ))) (PreH23 : (function_pointer <> 0)) (PreH24 : (tmr_task_callback_dispatch_domain sg function_pointer (timer_pool_addr (sg) (index)) callback_argument dispatched )) (PreH25 : (tmr_task_fields_scan_ready sg dispatched )) (PreH26 : (tmr_task_fields_index_valid sg index )) (PreH27 : (tmr_task_fields_image_at dispatched index dispatch_image )) (PreH28 : (tmr_task_profile sg )) (PreH29 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (dispatched)) )) (PreH30 : (event_table_layout_prop sg )) (PreH31 : (tmr_task_registered_source_coverage (task_stack_call_external (environment)) critical )) (PreH32 : (task_sw_hook_source_binding (task_stack_call_external (environment)) )) (PreH33 : (tmr_task_callback_signal_lifetime sg callback )) (PreH34 : (tmr_create_c_bindings sg )) (PreH35 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH36 : (tmr_task_client_scan_facts environment critical sg mask (tmr_task_framed_effects (callback)) initial_context initial history visited scan_context scan_world cursor X )) (PreH37 : ((timerScanRemaining (cursor)) = (cons (index) (tail)))) (PreH38 : ((timer_scan_advance ((tmr_task_timers (scan_world))) (cursor)) = (Some (future)))) (PreH39 : (tmr_task_image_read scan_world index TaskMatchField (timerTime ((tmr_task_timers (scan_world)))) )) (PreH40 : (tmr_task_dispatch_prepared sg scan_world index cached dispatched )) (PreH41 : (tmr_task_image_read dispatched index TaskCallbackField function_pointer )) (PreH42 : (tmr_task_image_read dispatched index TaskArgumentField callback_argument )) (PreH43 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (dispatched)) )),
 (  (tmr_task_fields_callback_argument_rest AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument scan_context dispatched (pair ((timer_pool_addr (sg) (index))) (callback_argument)) &(((timer_pool_addr (sg) (index)))  # "os_tmr" ->ₛ "OSTmrCallbackArg") )
   **  ((&(((timer_pool_addr (sg) (index)))  # "os_tmr" ->ₛ "OSTmrCallbackArg")) # Ptr  |-> callback_argument)
   **  (tmr_task_client_status_callback_capabilities AppRep environment critical sg callback mask initial_context initial )
   **  (tmr_task_call_residual )
 &&
-((func_ptr_spec function_pointer (fun F =>
+(func_ptr_spec function_pointer (fun F =>
 ALL (call_context: OsSchedCallContext),
 ALL (call_before: (@tmr_task_scan_world Application)),
 HoareFun ([ * void;  * void], void)%ctype
@@ -3779,17 +3646,7 @@ HoareFun ([ * void;  * void], void)%ctype
   **  (tmr_task_fields_callback_argument_rest AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) &(((timer_pool_addr (sg) (index)))  # "os_tmr" ->ₛ "OSTmrCallbackArg") )))
   (fun '(cb_self_pre, cb_arg_pre) (_retval : unit) =>
   ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) tt )))
-  F))
-&&
-(func_ptr_spec function_pointer (fun F =>
-ALL (call_context_2: OsSchedCallContext),
-ALL (call_before_2: (@tmr_task_scan_world Application)),
-HoareFun ([ * void;  * void], void)%ctype
-  (fun '(cb_self_pre_2, cb_arg_pre_2) =>
-  ((tmr_task_client_status_callback_pre AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) )))
-  (fun '(cb_self_pre_2, cb_arg_pre_2) (_retval : unit) =>
-  ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) tt )))
-  F))))
+  F)))
 |--
 (  “ (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (dispatched)) ) ”
   &&  “ (tmr_task_profile sg ) ”
@@ -3839,7 +3696,7 @@ HoareFun ([ * void;  * void], void)%ctype
   **  (tmr_task_client_status_callback_capabilities AppRep environment critical sg callback mask initial_context initial )
   **  (tmr_task_call_residual )
 &&
-((func_ptr_spec function_pointer (fun F =>
+(func_ptr_spec function_pointer (fun F =>
 ALL (call_context: OsSchedCallContext),
 ALL (call_before: (@tmr_task_scan_world Application)),
 HoareFun ([ * void;  * void], void)%ctype
@@ -3848,20 +3705,10 @@ HoareFun ([ * void;  * void], void)%ctype
   **  (tmr_task_fields_callback_argument_rest AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) &(((timer_pool_addr (sg) (index)))  # "os_tmr" ->ₛ "OSTmrCallbackArg") )))
   (fun '(cb_self_pre, cb_arg_pre) (_retval : unit) =>
   ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) tt )))
-  F))
-&&
-(func_ptr_spec function_pointer (fun F =>
-ALL (call_context_2: OsSchedCallContext),
-ALL (call_before_2: (@tmr_task_scan_world Application)),
-HoareFun ([ * void;  * void], void)%ctype
-  (fun '(cb_self_pre_2, cb_arg_pre_2) =>
-  ((tmr_task_client_status_callback_pre AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) )))
-  (fun '(cb_self_pre_2, cb_arg_pre_2) (_retval : unit) =>
-  ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) tt )))
-  F))))
+  F)))
 .
 
-Definition OSTmr_Task_partial_solve_wit_32_pure :=
+Definition OSTmr_Task_partial_solve_wit_31_pure :=
 (
 forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCallContext) -> ((@tmr_task_scan_world Application) -> Prop))) (argument: Z) (mask: Z) (initial: (@tmr_task_scan_world Application)) (initial_context: OsSchedCallContext) (callback: (((Z * Z) * Z) -> (OsSchedCallContext -> (@ StateRelMonad.M  (@tmr_task_scan_world Application) OsSchedCallContext)))) (sg: StableGlobVars) (critical: CriticalRegionResources) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (history: (@TmrTaskContinuationHistory Application)) (visited: (@list tmr_task_scan_event)) (scan_context: OsSchedCallContext) (scan_world: (@tmr_task_scan_world Application)) (cursor: TimerScanState) (index: Z) (cached: Z) (tail: (@list Z)) (future: TimerScanState) (dispatched: (@tmr_task_scan_world Application)) (function_pointer: Z) (callback_argument: Z) (callback_context: OsSchedCallContext) (callback_world: (@tmr_task_scan_world Application)) (PreH1 : (tmr_task_profile sg )) (PreH2 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (callback_context)) (tmr_task_kernel (callback_world)) )) (PreH3 : (event_table_layout_prop sg )) (PreH4 : (tmr_task_registered_source_coverage (task_stack_call_external (environment)) critical )) (PreH5 : (task_sw_hook_source_binding (task_stack_call_external (environment)) )) (PreH6 : (tmr_task_callback_signal_lifetime sg callback )) (PreH7 : (tmr_create_c_bindings sg )) (PreH8 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH9 : (tmr_task_client_scan_facts environment critical sg mask (tmr_task_framed_effects (callback)) initial_context initial history visited scan_context scan_world cursor X )) (PreH10 : ((timerScanRemaining (cursor)) = (cons (index) (tail)))) (PreH11 : ((timer_scan_advance ((tmr_task_timers (scan_world))) (cursor)) = (Some (future)))) (PreH12 : (tmr_task_image_read scan_world index TaskMatchField (timerTime ((tmr_task_timers (scan_world)))) )) (PreH13 : (tmr_task_dispatch_prepared sg scan_world index cached dispatched )) (PreH14 : (tmr_task_image_read dispatched index TaskCallbackField function_pointer )) (PreH15 : (tmr_task_image_read dispatched index TaskArgumentField callback_argument )) (PreH16 : (function_pointer <> 0)) (PreH17 : (tmr_task_client_status_callback_return_facts sg callback function_pointer (timer_pool_addr (sg) (index)) callback_argument scan_context dispatched callback_context callback_world )) (PreH18 : (tmr_task_client_clear_status_pend_entry sg callback_context (tmr_task_kernel (callback_world)) )),
   (tmr_task_current_fields_owned AppRep environment sg mask ( &( "err" ) ) callback_context callback_world )
@@ -3897,7 +3744,7 @@ forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCa
   &&  “ (tmr_task_spoke_in_range sg (tmr_task_continuation_spoke (sg) (history)) ) ”
 ).
 
-Definition OSTmr_Task_partial_solve_wit_32_pure_split_goal_1 :=
+Definition OSTmr_Task_partial_solve_wit_31_pure_split_goal_1 :=
 forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCallContext) -> ((@tmr_task_scan_world Application) -> Prop))) (argument: Z) (mask: Z) (initial: (@tmr_task_scan_world Application)) (initial_context: OsSchedCallContext) (callback: (((Z * Z) * Z) -> (OsSchedCallContext -> (@ StateRelMonad.M  (@tmr_task_scan_world Application) OsSchedCallContext)))) (sg: StableGlobVars) (critical: CriticalRegionResources) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (history: (@TmrTaskContinuationHistory Application)) (visited: (@list tmr_task_scan_event)) (scan_context: OsSchedCallContext) (scan_world: (@tmr_task_scan_world Application)) (cursor: TimerScanState) (index: Z) (cached: Z) (tail: (@list Z)) (future: TimerScanState) (dispatched: (@tmr_task_scan_world Application)) (function_pointer: Z) (callback_argument: Z) (callback_context: OsSchedCallContext) (callback_world: (@tmr_task_scan_world Application)) (PreH1 : (tmr_task_profile sg )) (PreH2 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (callback_context)) (tmr_task_kernel (callback_world)) )) (PreH3 : (event_table_layout_prop sg )) (PreH4 : (tmr_task_registered_source_coverage (task_stack_call_external (environment)) critical )) (PreH5 : (task_sw_hook_source_binding (task_stack_call_external (environment)) )) (PreH6 : (tmr_task_callback_signal_lifetime sg callback )) (PreH7 : (tmr_create_c_bindings sg )) (PreH8 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH9 : (tmr_task_client_scan_facts environment critical sg mask (tmr_task_framed_effects (callback)) initial_context initial history visited scan_context scan_world cursor X )) (PreH10 : ((timerScanRemaining (cursor)) = (cons (index) (tail)))) (PreH11 : ((timer_scan_advance ((tmr_task_timers (scan_world))) (cursor)) = (Some (future)))) (PreH12 : (tmr_task_image_read scan_world index TaskMatchField (timerTime ((tmr_task_timers (scan_world)))) )) (PreH13 : (tmr_task_dispatch_prepared sg scan_world index cached dispatched )) (PreH14 : (tmr_task_image_read dispatched index TaskCallbackField function_pointer )) (PreH15 : (tmr_task_image_read dispatched index TaskArgumentField callback_argument )) (PreH16 : (function_pointer <> 0)) (PreH17 : (tmr_task_client_status_callback_return_facts sg callback function_pointer (timer_pool_addr (sg) (index)) callback_argument scan_context dispatched callback_context callback_world )) (PreH18 : (tmr_task_client_clear_status_pend_entry sg callback_context (tmr_task_kernel (callback_world)) )),
   (tmr_task_current_fields_owned AppRep environment sg mask ( &( "err" ) ) callback_context callback_world )
   **  ((( &( "p_arg" ) )) # Ptr  |-> argument)
@@ -3912,7 +3759,7 @@ forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCa
   “ (timer_api_initialized (tmr_task_timers (callback_world)) ) ”
 .
 
-Definition OSTmr_Task_partial_solve_wit_32_pure_split_goal_2 :=
+Definition OSTmr_Task_partial_solve_wit_31_pure_split_goal_2 :=
 forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCallContext) -> ((@tmr_task_scan_world Application) -> Prop))) (argument: Z) (mask: Z) (initial: (@tmr_task_scan_world Application)) (initial_context: OsSchedCallContext) (callback: (((Z * Z) * Z) -> (OsSchedCallContext -> (@ StateRelMonad.M  (@tmr_task_scan_world Application) OsSchedCallContext)))) (sg: StableGlobVars) (critical: CriticalRegionResources) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (history: (@TmrTaskContinuationHistory Application)) (visited: (@list tmr_task_scan_event)) (scan_context: OsSchedCallContext) (scan_world: (@tmr_task_scan_world Application)) (cursor: TimerScanState) (index: Z) (cached: Z) (tail: (@list Z)) (future: TimerScanState) (dispatched: (@tmr_task_scan_world Application)) (function_pointer: Z) (callback_argument: Z) (callback_context: OsSchedCallContext) (callback_world: (@tmr_task_scan_world Application)) (PreH1 : (tmr_task_profile sg )) (PreH2 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (callback_context)) (tmr_task_kernel (callback_world)) )) (PreH3 : (event_table_layout_prop sg )) (PreH4 : (tmr_task_registered_source_coverage (task_stack_call_external (environment)) critical )) (PreH5 : (task_sw_hook_source_binding (task_stack_call_external (environment)) )) (PreH6 : (tmr_task_callback_signal_lifetime sg callback )) (PreH7 : (tmr_create_c_bindings sg )) (PreH8 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH9 : (tmr_task_client_scan_facts environment critical sg mask (tmr_task_framed_effects (callback)) initial_context initial history visited scan_context scan_world cursor X )) (PreH10 : ((timerScanRemaining (cursor)) = (cons (index) (tail)))) (PreH11 : ((timer_scan_advance ((tmr_task_timers (scan_world))) (cursor)) = (Some (future)))) (PreH12 : (tmr_task_image_read scan_world index TaskMatchField (timerTime ((tmr_task_timers (scan_world)))) )) (PreH13 : (tmr_task_dispatch_prepared sg scan_world index cached dispatched )) (PreH14 : (tmr_task_image_read dispatched index TaskCallbackField function_pointer )) (PreH15 : (tmr_task_image_read dispatched index TaskArgumentField callback_argument )) (PreH16 : (function_pointer <> 0)) (PreH17 : (tmr_task_client_status_callback_return_facts sg callback function_pointer (timer_pool_addr (sg) (index)) callback_argument scan_context dispatched callback_context callback_world )) (PreH18 : (tmr_task_client_clear_status_pend_entry sg callback_context (tmr_task_kernel (callback_world)) )),
   (tmr_task_current_fields_owned AppRep environment sg mask ( &( "err" ) ) callback_context callback_world )
   **  ((( &( "p_arg" ) )) # Ptr  |-> argument)
@@ -3927,7 +3774,7 @@ forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCa
   “ (tmr_task_spoke_in_range sg (tmr_task_continuation_spoke (sg) (history)) ) ”
 .
 
-Definition OSTmr_Task_partial_solve_wit_32_aux :=
+Definition OSTmr_Task_partial_solve_wit_31_aux :=
 forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCallContext) -> ((@tmr_task_scan_world Application) -> Prop))) (mask: Z) (initial: (@tmr_task_scan_world Application)) (initial_context: OsSchedCallContext) (callback: (((Z * Z) * Z) -> (OsSchedCallContext -> (@ StateRelMonad.M  (@tmr_task_scan_world Application) OsSchedCallContext)))) (sg: StableGlobVars) (critical: CriticalRegionResources) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (history: (@TmrTaskContinuationHistory Application)) (visited: (@list tmr_task_scan_event)) (scan_context: OsSchedCallContext) (scan_world: (@tmr_task_scan_world Application)) (cursor: TimerScanState) (index: Z) (cached: Z) (tail: (@list Z)) (future: TimerScanState) (dispatched: (@tmr_task_scan_world Application)) (function_pointer: Z) (callback_argument: Z) (callback_context: OsSchedCallContext) (callback_world: (@tmr_task_scan_world Application)) (PreH1 : (tmr_task_profile sg )) (PreH2 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (callback_context)) (tmr_task_kernel (callback_world)) )) (PreH3 : (event_table_layout_prop sg )) (PreH4 : (tmr_task_registered_source_coverage (task_stack_call_external (environment)) critical )) (PreH5 : (task_sw_hook_source_binding (task_stack_call_external (environment)) )) (PreH6 : (tmr_task_callback_signal_lifetime sg callback )) (PreH7 : (tmr_create_c_bindings sg )) (PreH8 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH9 : (tmr_task_client_scan_facts environment critical sg mask (tmr_task_framed_effects (callback)) initial_context initial history visited scan_context scan_world cursor X )) (PreH10 : ((timerScanRemaining (cursor)) = (cons (index) (tail)))) (PreH11 : ((timer_scan_advance ((tmr_task_timers (scan_world))) (cursor)) = (Some (future)))) (PreH12 : (tmr_task_image_read scan_world index TaskMatchField (timerTime ((tmr_task_timers (scan_world)))) )) (PreH13 : (tmr_task_dispatch_prepared sg scan_world index cached dispatched )) (PreH14 : (tmr_task_image_read dispatched index TaskCallbackField function_pointer )) (PreH15 : (tmr_task_image_read dispatched index TaskArgumentField callback_argument )) (PreH16 : (function_pointer <> 0)) (PreH17 : (tmr_task_client_status_callback_return_facts sg callback function_pointer (timer_pool_addr (sg) (index)) callback_argument scan_context dispatched callback_context callback_world )) (PreH18 : (tmr_task_client_clear_status_pend_entry sg callback_context (tmr_task_kernel (callback_world)) )),
   (tmr_task_current_fields_owned AppRep environment sg mask ( &( "err" ) ) callback_context callback_world )
   **  (tmr_task_client_status_callback_capabilities AppRep environment critical sg callback mask initial_context initial )
@@ -3962,9 +3809,9 @@ forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCa
   **  (tmr_task_call_residual )
 .
 
-Definition OSTmr_Task_partial_solve_wit_32 := OSTmr_Task_partial_solve_wit_32_pure -> OSTmr_Task_partial_solve_wit_32_aux.
+Definition OSTmr_Task_partial_solve_wit_31 := OSTmr_Task_partial_solve_wit_31_pure -> OSTmr_Task_partial_solve_wit_31_aux.
 
-Definition OSTmr_Task_partial_solve_wit_33_pure :=
+Definition OSTmr_Task_partial_solve_wit_32_pure :=
 forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCallContext) -> ((@tmr_task_scan_world Application) -> Prop))) (argument: Z) (mask: Z) (initial: (@tmr_task_scan_world Application)) (initial_context: OsSchedCallContext) (callback: (((Z * Z) * Z) -> (OsSchedCallContext -> (@ StateRelMonad.M  (@tmr_task_scan_world Application) OsSchedCallContext)))) (sg: StableGlobVars) (critical: CriticalRegionResources) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (history: (@TmrTaskContinuationHistory Application)) (visited: (@list tmr_task_scan_event)) (scan_context: OsSchedCallContext) (scan_world: (@tmr_task_scan_world Application)) (cursor: TimerScanState) (index: Z) (cached: Z) (tail: (@list Z)) (future: TimerScanState) (dispatched: (@tmr_task_scan_world Application)) (function_pointer: Z) (callback_argument: Z) (callback_context: OsSchedCallContext) (callback_world: (@tmr_task_scan_world Application)) (PreH1 : (tmr_task_client_clear_status_pend_entry sg callback_context (tmr_task_kernel (callback_world)) )) (PreH2 : (tmr_task_profile sg )) (PreH3 : (tmr_create_c_bindings sg )) (PreH4 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH5 : (timer_api_initialized (tmr_task_timers (callback_world)) )) (PreH6 : (tmr_task_spoke_in_range sg (tmr_task_continuation_spoke (sg) (history)) )) (PreH7 : (tmr_task_profile sg )) (PreH8 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (callback_context)) (tmr_task_kernel (callback_world)) )) (PreH9 : (event_table_layout_prop sg )) (PreH10 : (tmr_task_registered_source_coverage (task_stack_call_external (environment)) critical )) (PreH11 : (task_sw_hook_source_binding (task_stack_call_external (environment)) )) (PreH12 : (tmr_task_callback_signal_lifetime sg callback )) (PreH13 : (tmr_create_c_bindings sg )) (PreH14 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH15 : (tmr_task_client_scan_facts environment critical sg mask (tmr_task_framed_effects (callback)) initial_context initial history visited scan_context scan_world cursor X )) (PreH16 : ((timerScanRemaining (cursor)) = (cons (index) (tail)))) (PreH17 : ((timer_scan_advance ((tmr_task_timers (scan_world))) (cursor)) = (Some (future)))) (PreH18 : (tmr_task_image_read scan_world index TaskMatchField (timerTime ((tmr_task_timers (scan_world)))) )) (PreH19 : (tmr_task_dispatch_prepared sg scan_world index cached dispatched )) (PreH20 : (tmr_task_image_read dispatched index TaskCallbackField function_pointer )) (PreH21 : (tmr_task_image_read dispatched index TaskArgumentField callback_argument )) (PreH22 : (function_pointer <> 0)) (PreH23 : (tmr_task_client_status_callback_return_facts sg callback function_pointer (timer_pool_addr (sg) (index)) callback_argument scan_context dispatched callback_context callback_world )) (PreH24 : (tmr_task_client_clear_status_pend_entry sg callback_context (tmr_task_kernel (callback_world)) )),
   ((&(((( &( "OSTmrWheelTbl" ) ) + (( Z.of_nat  ((tmr_task_continuation_spoke (sg) (history)))) * sizeof( "os_tmr_wheel" ))))  # "os_tmr_wheel" ->ₛ "OSTmrFirst")) # Ptr  |-> (tmr_task_head (sg) ((tmr_task_continuation_spoke (sg) (history))) ((tmr_task_timers (callback_world)))))
   **  (tmr_task_fields_head_rest AppRep environment sg mask ( &( "err" ) ) callback_context callback_world (tmr_task_continuation_spoke (sg) (history)) )
@@ -3985,7 +3832,7 @@ forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCa
   &&  “ (tmr_task_spoke_in_range sg (tmr_task_continuation_spoke (sg) (history)) ) ”
 .
 
-Definition OSTmr_Task_partial_solve_wit_33_aux :=
+Definition OSTmr_Task_partial_solve_wit_32_aux :=
 forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCallContext) -> ((@tmr_task_scan_world Application) -> Prop))) (mask: Z) (initial: (@tmr_task_scan_world Application)) (initial_context: OsSchedCallContext) (callback: (((Z * Z) * Z) -> (OsSchedCallContext -> (@ StateRelMonad.M  (@tmr_task_scan_world Application) OsSchedCallContext)))) (sg: StableGlobVars) (critical: CriticalRegionResources) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (history: (@TmrTaskContinuationHistory Application)) (visited: (@list tmr_task_scan_event)) (scan_context: OsSchedCallContext) (scan_world: (@tmr_task_scan_world Application)) (cursor: TimerScanState) (index: Z) (cached: Z) (tail: (@list Z)) (future: TimerScanState) (dispatched: (@tmr_task_scan_world Application)) (function_pointer: Z) (callback_argument: Z) (callback_context: OsSchedCallContext) (callback_world: (@tmr_task_scan_world Application)) (PreH1 : (tmr_task_client_clear_status_pend_entry sg callback_context (tmr_task_kernel (callback_world)) )) (PreH2 : (tmr_task_profile sg )) (PreH3 : (tmr_create_c_bindings sg )) (PreH4 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH5 : (timer_api_initialized (tmr_task_timers (callback_world)) )) (PreH6 : (tmr_task_spoke_in_range sg (tmr_task_continuation_spoke (sg) (history)) )) (PreH7 : (tmr_task_profile sg )) (PreH8 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (callback_context)) (tmr_task_kernel (callback_world)) )) (PreH9 : (event_table_layout_prop sg )) (PreH10 : (tmr_task_registered_source_coverage (task_stack_call_external (environment)) critical )) (PreH11 : (task_sw_hook_source_binding (task_stack_call_external (environment)) )) (PreH12 : (tmr_task_callback_signal_lifetime sg callback )) (PreH13 : (tmr_create_c_bindings sg )) (PreH14 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH15 : (tmr_task_client_scan_facts environment critical sg mask (tmr_task_framed_effects (callback)) initial_context initial history visited scan_context scan_world cursor X )) (PreH16 : ((timerScanRemaining (cursor)) = (cons (index) (tail)))) (PreH17 : ((timer_scan_advance ((tmr_task_timers (scan_world))) (cursor)) = (Some (future)))) (PreH18 : (tmr_task_image_read scan_world index TaskMatchField (timerTime ((tmr_task_timers (scan_world)))) )) (PreH19 : (tmr_task_dispatch_prepared sg scan_world index cached dispatched )) (PreH20 : (tmr_task_image_read dispatched index TaskCallbackField function_pointer )) (PreH21 : (tmr_task_image_read dispatched index TaskArgumentField callback_argument )) (PreH22 : (function_pointer <> 0)) (PreH23 : (tmr_task_client_status_callback_return_facts sg callback function_pointer (timer_pool_addr (sg) (index)) callback_argument scan_context dispatched callback_context callback_world )) (PreH24 : (tmr_task_client_clear_status_pend_entry sg callback_context (tmr_task_kernel (callback_world)) )),
   ((&(((( &( "OSTmrWheelTbl" ) ) + (( Z.of_nat  ((tmr_task_continuation_spoke (sg) (history)))) * sizeof( "os_tmr_wheel" ))))  # "os_tmr_wheel" ->ₛ "OSTmrFirst")) # Ptr  |-> (tmr_task_head (sg) ((tmr_task_continuation_spoke (sg) (history))) ((tmr_task_timers (callback_world)))))
   **  (tmr_task_fields_head_rest AppRep environment sg mask ( &( "err" ) ) callback_context callback_world (tmr_task_continuation_spoke (sg) (history)) )
@@ -4028,9 +3875,9 @@ forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCa
   **  (tmr_task_call_residual )
 .
 
-Definition OSTmr_Task_partial_solve_wit_33 := OSTmr_Task_partial_solve_wit_33_pure -> OSTmr_Task_partial_solve_wit_33_aux.
+Definition OSTmr_Task_partial_solve_wit_32 := OSTmr_Task_partial_solve_wit_32_pure -> OSTmr_Task_partial_solve_wit_32_aux.
 
-Definition OSTmr_Task_partial_solve_wit_34_pure :=
+Definition OSTmr_Task_partial_solve_wit_33_pure :=
 (
 forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCallContext) -> ((@tmr_task_scan_world Application) -> Prop))) (argument: Z) (mask: Z) (initial: (@tmr_task_scan_world Application)) (initial_context: OsSchedCallContext) (callback: (((Z * Z) * Z) -> (OsSchedCallContext -> (@ StateRelMonad.M  (@tmr_task_scan_world Application) OsSchedCallContext)))) (sg: StableGlobVars) (critical: CriticalRegionResources) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (history: (@TmrTaskContinuationHistory Application)) (visited: (@list tmr_task_scan_event)) (scan_context: OsSchedCallContext) (scan_world: (@tmr_task_scan_world Application)) (cursor: TimerScanState) (PreH1 : ((timer_scan_next_pointer (sg) (cursor)) = 0)) (PreH2 : (tmr_task_profile sg )) (PreH3 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (scan_world)) )) (PreH4 : (event_table_layout_prop sg )) (PreH5 : (tmr_task_registered_source_coverage (task_stack_call_external (environment)) critical )) (PreH6 : (task_sw_hook_source_binding (task_stack_call_external (environment)) )) (PreH7 : (tmr_task_callback_signal_lifetime sg callback )) (PreH8 : (tmr_create_c_bindings sg )) (PreH9 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH10 : (tmr_task_client_scan_facts environment critical sg mask (tmr_task_framed_effects (callback)) initial_context initial history visited scan_context scan_world cursor X )) (PreH11 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (scan_world)) )),
   (tmr_task_current_fields_owned AppRep environment sg mask ( &( "err" ) ) scan_context scan_world )
@@ -4073,7 +3920,7 @@ forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCa
   &&  “ (kernel_tcb_stack_field_layout sg ) ”
 ).
 
-Definition OSTmr_Task_partial_solve_wit_34_pure_split_goal_1 :=
+Definition OSTmr_Task_partial_solve_wit_33_pure_split_goal_1 :=
 forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCallContext) -> ((@tmr_task_scan_world Application) -> Prop))) (argument: Z) (mask: Z) (initial: (@tmr_task_scan_world Application)) (initial_context: OsSchedCallContext) (callback: (((Z * Z) * Z) -> (OsSchedCallContext -> (@ StateRelMonad.M  (@tmr_task_scan_world Application) OsSchedCallContext)))) (sg: StableGlobVars) (critical: CriticalRegionResources) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (history: (@TmrTaskContinuationHistory Application)) (visited: (@list tmr_task_scan_event)) (scan_context: OsSchedCallContext) (scan_world: (@tmr_task_scan_world Application)) (cursor: TimerScanState) (PreH1 : ((timer_scan_next_pointer (sg) (cursor)) = 0)) (PreH2 : (tmr_task_profile sg )) (PreH3 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (scan_world)) )) (PreH4 : (event_table_layout_prop sg )) (PreH5 : (tmr_task_registered_source_coverage (task_stack_call_external (environment)) critical )) (PreH6 : (task_sw_hook_source_binding (task_stack_call_external (environment)) )) (PreH7 : (tmr_task_callback_signal_lifetime sg callback )) (PreH8 : (tmr_create_c_bindings sg )) (PreH9 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH10 : (tmr_task_client_scan_facts environment critical sg mask (tmr_task_framed_effects (callback)) initial_context initial history visited scan_context scan_world cursor X )) (PreH11 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (scan_world)) )),
   (tmr_task_current_fields_owned AppRep environment sg mask ( &( "err" ) ) scan_context scan_world )
   **  ((( &( "p_arg" ) )) # Ptr  |-> argument)
@@ -4088,7 +3935,7 @@ forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCa
   “ (timer_api_initialized (tmr_task_timers (scan_world)) ) ”
 .
 
-Definition OSTmr_Task_partial_solve_wit_34_pure_split_goal_2 :=
+Definition OSTmr_Task_partial_solve_wit_33_pure_split_goal_2 :=
 forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCallContext) -> ((@tmr_task_scan_world Application) -> Prop))) (argument: Z) (mask: Z) (initial: (@tmr_task_scan_world Application)) (initial_context: OsSchedCallContext) (callback: (((Z * Z) * Z) -> (OsSchedCallContext -> (@ StateRelMonad.M  (@tmr_task_scan_world Application) OsSchedCallContext)))) (sg: StableGlobVars) (critical: CriticalRegionResources) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (history: (@TmrTaskContinuationHistory Application)) (visited: (@list tmr_task_scan_event)) (scan_context: OsSchedCallContext) (scan_world: (@tmr_task_scan_world Application)) (cursor: TimerScanState) (PreH1 : ((timer_scan_next_pointer (sg) (cursor)) = 0)) (PreH2 : (tmr_task_profile sg )) (PreH3 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (scan_world)) )) (PreH4 : (event_table_layout_prop sg )) (PreH5 : (tmr_task_registered_source_coverage (task_stack_call_external (environment)) critical )) (PreH6 : (task_sw_hook_source_binding (task_stack_call_external (environment)) )) (PreH7 : (tmr_task_callback_signal_lifetime sg callback )) (PreH8 : (tmr_create_c_bindings sg )) (PreH9 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH10 : (tmr_task_client_scan_facts environment critical sg mask (tmr_task_framed_effects (callback)) initial_context initial history visited scan_context scan_world cursor X )) (PreH11 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (scan_world)) )),
   (tmr_task_current_fields_owned AppRep environment sg mask ( &( "err" ) ) scan_context scan_world )
   **  ((( &( "p_arg" ) )) # Ptr  |-> argument)
@@ -4103,7 +3950,7 @@ forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCa
   “ (kernel_sched_ready_clients critical ) ”
 .
 
-Definition OSTmr_Task_partial_solve_wit_34_pure_split_goal_3 :=
+Definition OSTmr_Task_partial_solve_wit_33_pure_split_goal_3 :=
 forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCallContext) -> ((@tmr_task_scan_world Application) -> Prop))) (argument: Z) (mask: Z) (initial: (@tmr_task_scan_world Application)) (initial_context: OsSchedCallContext) (callback: (((Z * Z) * Z) -> (OsSchedCallContext -> (@ StateRelMonad.M  (@tmr_task_scan_world Application) OsSchedCallContext)))) (sg: StableGlobVars) (critical: CriticalRegionResources) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (history: (@TmrTaskContinuationHistory Application)) (visited: (@list tmr_task_scan_event)) (scan_context: OsSchedCallContext) (scan_world: (@tmr_task_scan_world Application)) (cursor: TimerScanState) (PreH1 : ((timer_scan_next_pointer (sg) (cursor)) = 0)) (PreH2 : (tmr_task_profile sg )) (PreH3 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (scan_world)) )) (PreH4 : (event_table_layout_prop sg )) (PreH5 : (tmr_task_registered_source_coverage (task_stack_call_external (environment)) critical )) (PreH6 : (task_sw_hook_source_binding (task_stack_call_external (environment)) )) (PreH7 : (tmr_task_callback_signal_lifetime sg callback )) (PreH8 : (tmr_create_c_bindings sg )) (PreH9 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH10 : (tmr_task_client_scan_facts environment critical sg mask (tmr_task_framed_effects (callback)) initial_context initial history visited scan_context scan_world cursor X )) (PreH11 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (scan_world)) )),
   (tmr_task_current_fields_owned AppRep environment sg mask ( &( "err" ) ) scan_context scan_world )
   **  ((( &( "p_arg" ) )) # Ptr  |-> argument)
@@ -4118,7 +3965,7 @@ forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCa
   “ (kernel_tcb_stack_field_layout sg ) ”
 .
 
-Definition OSTmr_Task_partial_solve_wit_34_aux :=
+Definition OSTmr_Task_partial_solve_wit_33_aux :=
 forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCallContext) -> ((@tmr_task_scan_world Application) -> Prop))) (mask: Z) (initial: (@tmr_task_scan_world Application)) (initial_context: OsSchedCallContext) (callback: (((Z * Z) * Z) -> (OsSchedCallContext -> (@ StateRelMonad.M  (@tmr_task_scan_world Application) OsSchedCallContext)))) (sg: StableGlobVars) (critical: CriticalRegionResources) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (history: (@TmrTaskContinuationHistory Application)) (visited: (@list tmr_task_scan_event)) (scan_context: OsSchedCallContext) (scan_world: (@tmr_task_scan_world Application)) (cursor: TimerScanState) (PreH1 : ((timer_scan_next_pointer (sg) (cursor)) = 0)) (PreH2 : (tmr_task_profile sg )) (PreH3 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (scan_world)) )) (PreH4 : (event_table_layout_prop sg )) (PreH5 : (tmr_task_registered_source_coverage (task_stack_call_external (environment)) critical )) (PreH6 : (task_sw_hook_source_binding (task_stack_call_external (environment)) )) (PreH7 : (tmr_task_callback_signal_lifetime sg callback )) (PreH8 : (tmr_create_c_bindings sg )) (PreH9 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH10 : (tmr_task_client_scan_facts environment critical sg mask (tmr_task_framed_effects (callback)) initial_context initial history visited scan_context scan_world cursor X )) (PreH11 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (scan_world)) )),
   (tmr_task_current_fields_owned AppRep environment sg mask ( &( "err" ) ) scan_context scan_world )
   **  (tmr_task_client_status_callback_capabilities AppRep environment critical sg callback mask initial_context initial )
@@ -4152,9 +3999,9 @@ forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCa
   **  (tmr_task_call_residual )
 .
 
-Definition OSTmr_Task_partial_solve_wit_34 := OSTmr_Task_partial_solve_wit_34_pure -> OSTmr_Task_partial_solve_wit_34_aux.
+Definition OSTmr_Task_partial_solve_wit_33 := OSTmr_Task_partial_solve_wit_33_pure -> OSTmr_Task_partial_solve_wit_33_aux.
 
-Definition OSTmr_Task_partial_solve_wit_35_pure :=
+Definition OSTmr_Task_partial_solve_wit_34_pure :=
 (
 forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCallContext) -> ((@tmr_task_scan_world Application) -> Prop))) (argument: Z) (mask: Z) (initial: (@tmr_task_scan_world Application)) (initial_context: OsSchedCallContext) (callback: (((Z * Z) * Z) -> (OsSchedCallContext -> (@ StateRelMonad.M  (@tmr_task_scan_world Application) OsSchedCallContext)))) (sg: StableGlobVars) (critical: CriticalRegionResources) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (history: (@TmrTaskContinuationHistory Application)) (visited: (@list tmr_task_scan_event)) (scan_context: OsSchedCallContext) (scan_world: (@tmr_task_scan_world Application)) (cursor: TimerScanState) (unlock_local: (Armv7aContinuation -> TmrTaskLegacyAssertion)) (PreH1 : (UCOS2_state_inv sg (tmr_task_kernel (scan_world)) )) (PreH2 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (scan_world)) )) (PreH3 : (tmr_task_profile sg )) (PreH4 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (scan_world)) )) (PreH5 : (event_table_layout_prop sg )) (PreH6 : (tmr_task_registered_source_coverage (task_stack_call_external (environment)) critical )) (PreH7 : (task_sw_hook_source_binding (task_stack_call_external (environment)) )) (PreH8 : (tmr_task_callback_signal_lifetime sg callback )) (PreH9 : (tmr_create_c_bindings sg )) (PreH10 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH11 : (timer_api_initialized (tmr_task_timers (scan_world)) )) (PreH12 : (kernel_sched_ready_clients critical )) (PreH13 : (kernel_tcb_stack_field_layout sg )) (PreH14 : (os_sched_unlock_global_addresses sg ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH15 : ((timer_scan_next_pointer (sg) (cursor)) = 0)) (PreH16 : (tmr_task_profile sg )) (PreH17 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (scan_world)) )) (PreH18 : (event_table_layout_prop sg )) (PreH19 : (tmr_task_registered_source_coverage (task_stack_call_external (environment)) critical )) (PreH20 : (task_sw_hook_source_binding (task_stack_call_external (environment)) )) (PreH21 : (tmr_task_callback_signal_lifetime sg callback )) (PreH22 : (tmr_create_c_bindings sg )) (PreH23 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH24 : (tmr_task_client_scan_facts environment critical sg mask (tmr_task_framed_effects (callback)) initial_context initial history visited scan_context scan_world cursor X )) (PreH25 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (scan_world)) )),
   ( TmrTaskFieldsRules.lift  (tmr_task_unlock_fields_pre (environment) (critical) (unlock_local) (sg) (scan_context) (mask) ((tmr_task_kernel (scan_world))) (tmr_task_fields_kernel_any)) )
@@ -4189,7 +4036,7 @@ forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCa
   “ (tmr_task_caller_wait_status_clear scan_context (tmr_task_kernel (scan_world)) ) ”
 ).
 
-Definition OSTmr_Task_partial_solve_wit_35_pure_split_goal_1 :=
+Definition OSTmr_Task_partial_solve_wit_34_pure_split_goal_1 :=
 forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCallContext) -> ((@tmr_task_scan_world Application) -> Prop))) (argument: Z) (mask: Z) (initial: (@tmr_task_scan_world Application)) (initial_context: OsSchedCallContext) (callback: (((Z * Z) * Z) -> (OsSchedCallContext -> (@ StateRelMonad.M  (@tmr_task_scan_world Application) OsSchedCallContext)))) (sg: StableGlobVars) (critical: CriticalRegionResources) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (history: (@TmrTaskContinuationHistory Application)) (visited: (@list tmr_task_scan_event)) (scan_context: OsSchedCallContext) (scan_world: (@tmr_task_scan_world Application)) (cursor: TimerScanState) (unlock_local: (Armv7aContinuation -> TmrTaskLegacyAssertion)) (PreH1 : (UCOS2_state_inv sg (tmr_task_kernel (scan_world)) )) (PreH2 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (scan_world)) )) (PreH3 : (tmr_task_profile sg )) (PreH4 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (scan_world)) )) (PreH5 : (event_table_layout_prop sg )) (PreH6 : (tmr_task_registered_source_coverage (task_stack_call_external (environment)) critical )) (PreH7 : (task_sw_hook_source_binding (task_stack_call_external (environment)) )) (PreH8 : (tmr_task_callback_signal_lifetime sg callback )) (PreH9 : (tmr_create_c_bindings sg )) (PreH10 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH11 : (timer_api_initialized (tmr_task_timers (scan_world)) )) (PreH12 : (kernel_sched_ready_clients critical )) (PreH13 : (kernel_tcb_stack_field_layout sg )) (PreH14 : (os_sched_unlock_global_addresses sg ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH15 : ((timer_scan_next_pointer (sg) (cursor)) = 0)) (PreH16 : (tmr_task_profile sg )) (PreH17 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (scan_world)) )) (PreH18 : (event_table_layout_prop sg )) (PreH19 : (tmr_task_registered_source_coverage (task_stack_call_external (environment)) critical )) (PreH20 : (task_sw_hook_source_binding (task_stack_call_external (environment)) )) (PreH21 : (tmr_task_callback_signal_lifetime sg callback )) (PreH22 : (tmr_create_c_bindings sg )) (PreH23 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH24 : (tmr_task_client_scan_facts environment critical sg mask (tmr_task_framed_effects (callback)) initial_context initial history visited scan_context scan_world cursor X )) (PreH25 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (scan_world)) )),
   ( TmrTaskFieldsRules.lift  (tmr_task_unlock_fields_pre (environment) (critical) (unlock_local) (sg) (scan_context) (mask) ((tmr_task_kernel (scan_world))) (tmr_task_fields_kernel_any)) )
   **  (tmr_task_fields_client AppRep ( &( "err" ) ) scan_world )
@@ -4205,7 +4052,7 @@ forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCa
   “ (tmr_task_caller_wait_status_clear scan_context (tmr_task_kernel (scan_world)) ) ”
 .
 
-Definition OSTmr_Task_partial_solve_wit_35_aux :=
+Definition OSTmr_Task_partial_solve_wit_34_aux :=
 forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCallContext) -> ((@tmr_task_scan_world Application) -> Prop))) (mask: Z) (initial: (@tmr_task_scan_world Application)) (initial_context: OsSchedCallContext) (callback: (((Z * Z) * Z) -> (OsSchedCallContext -> (@ StateRelMonad.M  (@tmr_task_scan_world Application) OsSchedCallContext)))) (sg: StableGlobVars) (critical: CriticalRegionResources) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (history: (@TmrTaskContinuationHistory Application)) (visited: (@list tmr_task_scan_event)) (scan_context: OsSchedCallContext) (scan_world: (@tmr_task_scan_world Application)) (cursor: TimerScanState) (unlock_local: (Armv7aContinuation -> TmrTaskLegacyAssertion)) (PreH1 : (UCOS2_state_inv sg (tmr_task_kernel (scan_world)) )) (PreH2 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (scan_world)) )) (PreH3 : (tmr_task_profile sg )) (PreH4 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (scan_world)) )) (PreH5 : (event_table_layout_prop sg )) (PreH6 : (tmr_task_registered_source_coverage (task_stack_call_external (environment)) critical )) (PreH7 : (task_sw_hook_source_binding (task_stack_call_external (environment)) )) (PreH8 : (tmr_task_callback_signal_lifetime sg callback )) (PreH9 : (tmr_create_c_bindings sg )) (PreH10 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH11 : (timer_api_initialized (tmr_task_timers (scan_world)) )) (PreH12 : (kernel_sched_ready_clients critical )) (PreH13 : (kernel_tcb_stack_field_layout sg )) (PreH14 : (os_sched_unlock_global_addresses sg ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH15 : ((timer_scan_next_pointer (sg) (cursor)) = 0)) (PreH16 : (tmr_task_profile sg )) (PreH17 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (scan_world)) )) (PreH18 : (event_table_layout_prop sg )) (PreH19 : (tmr_task_registered_source_coverage (task_stack_call_external (environment)) critical )) (PreH20 : (task_sw_hook_source_binding (task_stack_call_external (environment)) )) (PreH21 : (tmr_task_callback_signal_lifetime sg callback )) (PreH22 : (tmr_create_c_bindings sg )) (PreH23 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH24 : (tmr_task_client_scan_facts environment critical sg mask (tmr_task_framed_effects (callback)) initial_context initial history visited scan_context scan_world cursor X )) (PreH25 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (scan_world)) )),
   ( TmrTaskFieldsRules.lift  (tmr_task_unlock_fields_pre (environment) (critical) (unlock_local) (sg) (scan_context) (mask) ((tmr_task_kernel (scan_world))) (tmr_task_fields_kernel_any)) )
   **  (tmr_task_fields_client AppRep ( &( "err" ) ) scan_world )
@@ -4247,9 +4094,9 @@ forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCa
   **  (tmr_task_call_residual )
 .
 
-Definition OSTmr_Task_partial_solve_wit_35 := OSTmr_Task_partial_solve_wit_35_pure -> OSTmr_Task_partial_solve_wit_35_aux.
+Definition OSTmr_Task_partial_solve_wit_34 := OSTmr_Task_partial_solve_wit_34_pure -> OSTmr_Task_partial_solve_wit_34_aux.
 
-Definition OSTmr_Task_partial_solve_wit_36 :=
+Definition OSTmr_Task_partial_solve_wit_35 :=
 forall (Application: Type) (X: (((@list TmrTaskIterationObservation) * OsSchedCallContext) -> ((@tmr_task_scan_world Application) -> Prop))) (mask: Z) (initial: (@tmr_task_scan_world Application)) (initial_context: OsSchedCallContext) (callback: (((Z * Z) * Z) -> (OsSchedCallContext -> (@ StateRelMonad.M  (@tmr_task_scan_world Application) OsSchedCallContext)))) (sg: StableGlobVars) (critical: CriticalRegionResources) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (history: (@TmrTaskContinuationHistory Application)) (visited: (@list tmr_task_scan_event)) (scan_context: OsSchedCallContext) (scan_world: (@tmr_task_scan_world Application)) (cursor: TimerScanState) (unlock_local: (Armv7aContinuation -> TmrTaskLegacyAssertion)) (PreH1 : (UCOS2_state_inv sg (tmr_task_kernel (scan_world)) )) (PreH2 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (scan_world)) )) (PreH3 : (tmr_task_profile sg )) (PreH4 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (scan_world)) )) (PreH5 : (event_table_layout_prop sg )) (PreH6 : (tmr_task_registered_source_coverage (task_stack_call_external (environment)) critical )) (PreH7 : (task_sw_hook_source_binding (task_stack_call_external (environment)) )) (PreH8 : (tmr_task_callback_signal_lifetime sg callback )) (PreH9 : (tmr_create_c_bindings sg )) (PreH10 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH11 : (timer_api_initialized (tmr_task_timers (scan_world)) )) (PreH12 : (kernel_sched_ready_clients critical )) (PreH13 : (kernel_tcb_stack_field_layout sg )) (PreH14 : (os_sched_unlock_global_addresses sg ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH15 : ((timer_scan_next_pointer (sg) (cursor)) = 0)) (PreH16 : (tmr_task_profile sg )) (PreH17 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (scan_world)) )) (PreH18 : (event_table_layout_prop sg )) (PreH19 : (tmr_task_registered_source_coverage (task_stack_call_external (environment)) critical )) (PreH20 : (task_sw_hook_source_binding (task_stack_call_external (environment)) )) (PreH21 : (tmr_task_callback_signal_lifetime sg callback )) (PreH22 : (tmr_create_c_bindings sg )) (PreH23 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH24 : (tmr_task_client_scan_facts environment critical sg mask (tmr_task_framed_effects (callback)) initial_context initial history visited scan_context scan_world cursor X )) (PreH25 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (scan_world)) )),
   ( TmrTaskFieldsRules.lift  (tmr_task_unlock_fields_entry_post (environment) (critical) (unlock_local) (sg) (scan_context) (mask) ((tmr_task_kernel (scan_world))) (tmr_task_fields_kernel_any)) )
   **  (tmr_task_fields_client AppRep ( &( "err" ) ) scan_world )
@@ -5088,62 +4935,6 @@ forall (Application: Type) (mask: Z) (sg: StableGlobVars) (environment: TaskStac
 
 Definition OSTmr_Task_which_implies_wit_24 :=
 (
-forall (Application: Type) (mask: Z) (callback: (((Z * Z) * Z) -> (OsSchedCallContext -> (@ StateRelMonad.M  (@tmr_task_scan_world Application) OsSchedCallContext)))) (sg: StableGlobVars) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (index: Z) (function_pointer: Z) (callback_argument: Z) (callback_error_address: Z),
-(  TT && emp 
-&&
-(func_ptr_spec function_pointer (fun F =>
-ALL (call_context_2: OsSchedCallContext),
-ALL (call_before_2: (@tmr_task_scan_world Application)),
-HoareFun ([ * void;  * void], void)%ctype
-  (fun '(cb_self_pre_2, cb_arg_pre_2) =>
-  ((tmr_task_client_status_callback_pre AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) )))
-  (fun '(cb_self_pre_2, cb_arg_pre_2) (_retval : unit) =>
-  ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) tt )))
-  F)))
-|--
-(  TT && emp 
-&&
-(func_ptr_spec function_pointer (fun F =>
-ALL (call_context: OsSchedCallContext),
-ALL (call_before: (@tmr_task_scan_world Application)),
-HoareFun ([ * void;  * void], void)%ctype
-  (fun '(cb_self_pre, cb_arg_pre) =>
-  (((&(((timer_pool_addr (sg) (index)))  # "os_tmr" ->ₛ "OSTmrCallbackArg")) # Ptr  |-> callback_argument)
-  **  (tmr_task_fields_callback_argument_rest AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) &(((timer_pool_addr (sg) (index)))  # "os_tmr" ->ₛ "OSTmrCallbackArg") )))
-  (fun '(cb_self_pre, cb_arg_pre) (_retval : unit) =>
-  ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) tt )))
-  F)))
-) \/
-(
-forall (Application: Type) (mask: Z) (callback: (((Z * Z) * Z) -> (OsSchedCallContext -> (@ StateRelMonad.M  (@tmr_task_scan_world Application) OsSchedCallContext)))) (sg: StableGlobVars) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (index: Z) (function_pointer: Z) (callback_argument: Z) (callback_error_address: Z),
-(  TT && emp 
-&&
-(func_ptr_spec function_pointer (fun F =>
-ALL (call_context_2: OsSchedCallContext),
-ALL (call_before_2: (@tmr_task_scan_world Application)),
-HoareFun ([ * void;  * void], void)%ctype
-  (fun '(cb_self_pre_2, cb_arg_pre_2) =>
-  ((tmr_task_client_status_callback_pre AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) )))
-  (fun '(cb_self_pre_2, cb_arg_pre_2) (_retval : unit) =>
-  ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context_2 call_before_2 (pair (cb_self_pre_2) (cb_arg_pre_2)) tt )))
-  F)))
-|--
-(  TT && emp 
-&&
-(func_ptr_spec function_pointer (fun F =>
-ALL (call_context: OsSchedCallContext),
-ALL (call_before: (@tmr_task_scan_world Application)),
-HoareFun ([ * void;  * void], void)%ctype
-  (fun '(cb_self_pre, cb_arg_pre) =>
-  (((&(((timer_pool_addr (sg) (index)))  # "os_tmr" ->ₛ "OSTmrCallbackArg")) # Ptr  |-> callback_argument)
-  **  (tmr_task_fields_callback_argument_rest AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) &(((timer_pool_addr (sg) (index)))  # "os_tmr" ->ₛ "OSTmrCallbackArg") )))
-  (fun '(cb_self_pre, cb_arg_pre) (_retval : unit) =>
-  ((tmr_task_client_status_callback_post AppRep environment sg callback mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument call_context call_before (pair (cb_self_pre) (cb_arg_pre)) tt )))
-  F)))
-).
-
-Definition OSTmr_Task_which_implies_wit_25 :=
-(
 forall (Application: Type) (mask: Z) (sg: StableGlobVars) (critical: CriticalRegionResources) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (scan_context: OsSchedCallContext) (index: Z) (dispatched: (@tmr_task_scan_world Application)) (dispatch_image: TimerImage) (callback_argument: Z) (PreH1 : (tmr_task_profile sg )) (PreH2 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (dispatched)) )) (PreH3 : (tmr_create_c_bindings sg )) (PreH4 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH5 : (timer_api_initialized (tmr_task_timers (dispatched)) )) (PreH6 : (tmr_task_fields_index_valid sg index )) (PreH7 : (tmr_task_fields_image_at dispatched index dispatch_image )) (PreH8 : (callback_argument = (tmr_task_image_value (TaskArgumentField) (dispatch_image)))) (PreH9 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (dispatched)) )),
   (tmr_task_current_fields_owned AppRep environment sg mask ( &( "err" ) ) scan_context dispatched )
 |--
@@ -5167,7 +4958,7 @@ forall (Application: Type) (mask: Z) (sg: StableGlobVars) (critical: CriticalReg
   **  (tmr_task_fields_image_rest AppRep environment sg mask ( &( "err" ) ) scan_context dispatched index dispatch_image TaskArgumentField )
 ).
 
-Definition OSTmr_Task_which_implies_wit_25_split_goal_spatial :=
+Definition OSTmr_Task_which_implies_wit_24_split_goal_spatial :=
 forall (Application: Type) (mask: Z) (sg: StableGlobVars) (critical: CriticalRegionResources) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (scan_context: OsSchedCallContext) (index: Z) (dispatched: (@tmr_task_scan_world Application)) (dispatch_image: TimerImage) (callback_argument: Z) (PreH1 : (tmr_task_profile sg )) (PreH2 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (dispatched)) )) (PreH3 : (tmr_create_c_bindings sg )) (PreH4 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH5 : (timer_api_initialized (tmr_task_timers (dispatched)) )) (PreH6 : (tmr_task_fields_index_valid sg index )) (PreH7 : (tmr_task_fields_image_at dispatched index dispatch_image )) (PreH8 : (callback_argument = (tmr_task_image_value (TaskArgumentField) (dispatch_image)))) (PreH9 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (dispatched)) )),
   (tmr_task_current_fields_owned AppRep environment sg mask ( &( "err" ) ) scan_context dispatched )
 |--
@@ -5175,7 +4966,7 @@ forall (Application: Type) (mask: Z) (sg: StableGlobVars) (critical: CriticalReg
   **  (tmr_task_fields_image_rest AppRep environment sg mask ( &( "err" ) ) scan_context dispatched index dispatch_image TaskArgumentField )
 .
 
-Definition OSTmr_Task_which_implies_wit_26 :=
+Definition OSTmr_Task_which_implies_wit_25 :=
 (
 forall (Application: Type) (mask: Z) (sg: StableGlobVars) (critical: CriticalRegionResources) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (scan_context: OsSchedCallContext) (index: Z) (dispatched: (@tmr_task_scan_world Application)) (dispatch_image: TimerImage) (function_pointer: Z) (callback_argument: Z) (callback_error_address: Z) (PreH1 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (dispatched)) )) (PreH2 : (tmr_task_profile sg )) (PreH3 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (dispatched)) )) (PreH4 : (tmr_create_c_bindings sg )) (PreH5 : (tmr_task_fields_index_valid sg index )) (PreH6 : (tmr_task_fields_image_at dispatched index dispatch_image )) (PreH7 : (callback_argument = (tmr_task_image_value (TaskArgumentField) (dispatch_image)))) (PreH8 : (callback_error_address = ( &( "err" ) ))) (PreH9 : (tmr_task_callback_dispatch_domain sg function_pointer (timer_pool_addr (sg) (index)) callback_argument dispatched )) (PreH10 : (tmr_task_fields_scan_ready sg dispatched )),
   (tmr_task_fields_image_rest AppRep environment sg mask ( &( "err" ) ) scan_context dispatched index dispatch_image TaskArgumentField )
@@ -5199,14 +4990,14 @@ forall (Application: Type) (mask: Z) (sg: StableGlobVars) (critical: CriticalReg
   (tmr_task_fields_callback_argument_rest AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument scan_context dispatched (pair ((timer_pool_addr (sg) (index))) (callback_argument)) &(((timer_pool_addr (sg) (index)))  # "os_tmr" ->ₛ "OSTmrCallbackArg") )
 ).
 
-Definition OSTmr_Task_which_implies_wit_26_split_goal_spatial :=
+Definition OSTmr_Task_which_implies_wit_25_split_goal_spatial :=
 forall (Application: Type) (mask: Z) (sg: StableGlobVars) (critical: CriticalRegionResources) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (scan_context: OsSchedCallContext) (index: Z) (dispatched: (@tmr_task_scan_world Application)) (dispatch_image: TimerImage) (function_pointer: Z) (callback_argument: Z) (callback_error_address: Z) (PreH1 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (dispatched)) )) (PreH2 : (tmr_task_profile sg )) (PreH3 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (dispatched)) )) (PreH4 : (tmr_create_c_bindings sg )) (PreH5 : (tmr_task_fields_index_valid sg index )) (PreH6 : (tmr_task_fields_image_at dispatched index dispatch_image )) (PreH7 : (callback_argument = (tmr_task_image_value (TaskArgumentField) (dispatch_image)))) (PreH8 : (callback_error_address = ( &( "err" ) ))) (PreH9 : (tmr_task_callback_dispatch_domain sg function_pointer (timer_pool_addr (sg) (index)) callback_argument dispatched )) (PreH10 : (tmr_task_fields_scan_ready sg dispatched )),
   (tmr_task_fields_image_rest AppRep environment sg mask ( &( "err" ) ) scan_context dispatched index dispatch_image TaskArgumentField )
 |--
   (tmr_task_fields_callback_argument_rest AppRep environment sg mask callback_error_address function_pointer (timer_pool_addr (sg) (index)) callback_argument scan_context dispatched (pair ((timer_pool_addr (sg) (index))) (callback_argument)) &(((timer_pool_addr (sg) (index)))  # "os_tmr" ->ₛ "OSTmrCallbackArg") )
 .
 
-Definition OSTmr_Task_which_implies_wit_27 :=
+Definition OSTmr_Task_which_implies_wit_26 :=
 (
 forall (Application: Type) (mask: Z) (sg: StableGlobVars) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (history: (@TmrTaskContinuationHistory Application)) (callback_context: OsSchedCallContext) (callback_world: (@tmr_task_scan_world Application)) (PreH1 : (tmr_task_profile sg )) (PreH2 : (tmr_create_c_bindings sg )) (PreH3 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH4 : (timer_api_initialized (tmr_task_timers (callback_world)) )) (PreH5 : (tmr_task_spoke_in_range sg (tmr_task_continuation_spoke (sg) (history)) )) (PreH6 : (tmr_task_client_clear_status_pend_entry sg callback_context (tmr_task_kernel (callback_world)) )),
   (tmr_task_current_fields_owned AppRep environment sg mask ( &( "err" ) ) callback_context callback_world )
@@ -5228,7 +5019,7 @@ forall (Application: Type) (mask: Z) (sg: StableGlobVars) (environment: TaskStac
   **  (tmr_task_fields_head_rest AppRep environment sg mask ( &( "err" ) ) callback_context callback_world (tmr_task_continuation_spoke (sg) (history)) )
 ).
 
-Definition OSTmr_Task_which_implies_wit_27_split_goal_spatial :=
+Definition OSTmr_Task_which_implies_wit_26_split_goal_spatial :=
 forall (Application: Type) (mask: Z) (sg: StableGlobVars) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (history: (@TmrTaskContinuationHistory Application)) (callback_context: OsSchedCallContext) (callback_world: (@tmr_task_scan_world Application)) (PreH1 : (tmr_task_profile sg )) (PreH2 : (tmr_create_c_bindings sg )) (PreH3 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH4 : (timer_api_initialized (tmr_task_timers (callback_world)) )) (PreH5 : (tmr_task_spoke_in_range sg (tmr_task_continuation_spoke (sg) (history)) )) (PreH6 : (tmr_task_client_clear_status_pend_entry sg callback_context (tmr_task_kernel (callback_world)) )),
   (tmr_task_current_fields_owned AppRep environment sg mask ( &( "err" ) ) callback_context callback_world )
 |--
@@ -5236,7 +5027,7 @@ forall (Application: Type) (mask: Z) (sg: StableGlobVars) (environment: TaskStac
   **  (tmr_task_fields_head_rest AppRep environment sg mask ( &( "err" ) ) callback_context callback_world (tmr_task_continuation_spoke (sg) (history)) )
 .
 
-Definition OSTmr_Task_which_implies_wit_28 :=
+Definition OSTmr_Task_which_implies_wit_27 :=
 (
 forall (Application: Type) (mask: Z) (sg: StableGlobVars) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (history: (@TmrTaskContinuationHistory Application)) (callback_context: OsSchedCallContext) (callback_world: (@tmr_task_scan_world Application)) (PreH1 : (tmr_task_client_clear_status_pend_entry sg callback_context (tmr_task_kernel (callback_world)) )) (PreH2 : (tmr_task_profile sg )) (PreH3 : (tmr_create_c_bindings sg )) (PreH4 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH5 : (timer_api_initialized (tmr_task_timers (callback_world)) )) (PreH6 : (tmr_task_spoke_in_range sg (tmr_task_continuation_spoke (sg) (history)) )),
   ((&(((( &( "OSTmrWheelTbl" ) ) + (( Z.of_nat  ((tmr_task_continuation_spoke (sg) (history)))) * sizeof( "os_tmr_wheel" ))))  # "os_tmr_wheel" ->ₛ "OSTmrFirst")) # Ptr  |-> (tmr_task_head (sg) ((tmr_task_continuation_spoke (sg) (history))) ((tmr_task_timers (callback_world)))))
@@ -5258,7 +5049,7 @@ forall (Application: Type) (mask: Z) (sg: StableGlobVars) (environment: TaskStac
   (tmr_task_current_fields_owned AppRep environment sg mask ( &( "err" ) ) callback_context callback_world )
 ).
 
-Definition OSTmr_Task_which_implies_wit_28_split_goal_spatial :=
+Definition OSTmr_Task_which_implies_wit_27_split_goal_spatial :=
 forall (Application: Type) (mask: Z) (sg: StableGlobVars) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (history: (@TmrTaskContinuationHistory Application)) (callback_context: OsSchedCallContext) (callback_world: (@tmr_task_scan_world Application)) (PreH1 : (tmr_task_client_clear_status_pend_entry sg callback_context (tmr_task_kernel (callback_world)) )) (PreH2 : (tmr_task_profile sg )) (PreH3 : (tmr_create_c_bindings sg )) (PreH4 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH5 : (timer_api_initialized (tmr_task_timers (callback_world)) )) (PreH6 : (tmr_task_spoke_in_range sg (tmr_task_continuation_spoke (sg) (history)) )),
   ((&(((( &( "OSTmrWheelTbl" ) ) + (( Z.of_nat  ((tmr_task_continuation_spoke (sg) (history)))) * sizeof( "os_tmr_wheel" ))))  # "os_tmr_wheel" ->ₛ "OSTmrFirst")) # Ptr  |-> (tmr_task_head (sg) ((tmr_task_continuation_spoke (sg) (history))) ((tmr_task_timers (callback_world)))))
   **  (tmr_task_fields_head_rest AppRep environment sg mask ( &( "err" ) ) callback_context callback_world (tmr_task_continuation_spoke (sg) (history)) )
@@ -5266,7 +5057,7 @@ forall (Application: Type) (mask: Z) (sg: StableGlobVars) (environment: TaskStac
   (tmr_task_current_fields_owned AppRep environment sg mask ( &( "err" ) ) callback_context callback_world )
 .
 
-Definition OSTmr_Task_which_implies_wit_29 :=
+Definition OSTmr_Task_which_implies_wit_28 :=
 (
 forall (Application: Type) (mask: Z) (callback: (((Z * Z) * Z) -> (OsSchedCallContext -> (@ StateRelMonad.M  (@tmr_task_scan_world Application) OsSchedCallContext)))) (sg: StableGlobVars) (critical: CriticalRegionResources) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (scan_context: OsSchedCallContext) (scan_world: (@tmr_task_scan_world Application)) (PreH1 : (tmr_task_profile sg )) (PreH2 : (tmr_task_signal_lifetime critical sg (os_sched_call_invocation (scan_context)) (tmr_task_kernel (scan_world)) )) (PreH3 : (event_table_layout_prop sg )) (PreH4 : (tmr_task_registered_source_coverage (task_stack_call_external (environment)) critical )) (PreH5 : (task_sw_hook_source_binding (task_stack_call_external (environment)) )) (PreH6 : (tmr_task_callback_signal_lifetime sg callback )) (PreH7 : (tmr_create_c_bindings sg )) (PreH8 : (tmr_task_global_addresses sg ( &( "OSTmrSemSignal" ) ) ( &( "OSTmrWheelTbl" ) ) ( &( "OSTmrTime" ) ) ( &( "OSTCBCur" ) ) ( &( "OSRunning" ) ) ( &( "OSIntNesting" ) ) ( &( "OSLockNesting" ) ) ( &( "OSPrioHighRdy" ) ) ( &( "OSPrioCur" ) ) ( &( "OSTCBHighRdy" ) ) ( &( "OSTCBPrioTbl" ) ) ( &( "OSCtxSwCtr" ) ) ( &( "OSUnMapTbl" ) ) ( &( "OSRdyGrp" ) ) ( &( "OSRdyTbl" ) ) )) (PreH9 : (timer_api_initialized (tmr_task_timers (scan_world)) )) (PreH10 : (kernel_sched_ready_clients critical )) (PreH11 : (kernel_tcb_stack_field_layout sg )) (PreH12 : (tmr_task_client_clear_status_pend_entry sg scan_context (tmr_task_kernel (scan_world)) )),
   (tmr_task_current_fields_owned AppRep environment sg mask ( &( "err" ) ) scan_context scan_world )
@@ -5312,7 +5103,7 @@ forall (Application: Type) (mask: Z) (callback: (((Z * Z) * Z) -> (OsSchedCallCo
   **  (tmr_task_fields_client AppRep ( &( "err" ) ) scan_world )
 ).
 
-Definition OSTmr_Task_which_implies_wit_30 :=
+Definition OSTmr_Task_which_implies_wit_29 :=
 (
 forall (Application: Type) (mask: Z) (sg: StableGlobVars) (critical: CriticalRegionResources) (environment: TaskStackCallEnvironment) (AppRep: (Application -> Assertion)) (scan_context: OsSchedCallContext) (scan_world: (@tmr_task_scan_world Application)) (unlock_local: (Armv7aContinuation -> TmrTaskLegacyAssertion)),
   ( TmrTaskFieldsRules.lift  (tmr_task_unlock_fields_entry_post (environment) (critical) (unlock_local) (sg) (scan_context) (mask) ((tmr_task_kernel (scan_world))) (tmr_task_fields_kernel_any)) )
@@ -5420,11 +5211,12 @@ Axiom proof_of_OSTmr_Task_partial_solve_wit_26_pure : OSTmr_Task_partial_solve_w
 Axiom proof_of_OSTmr_Task_partial_solve_wit_26 : OSTmr_Task_partial_solve_wit_26.
 Axiom proof_of_OSTmr_Task_partial_solve_wit_27_pure : OSTmr_Task_partial_solve_wit_27_pure.
 Axiom proof_of_OSTmr_Task_partial_solve_wit_27 : OSTmr_Task_partial_solve_wit_27.
+Axiom proof_of_OSTmr_Task_partial_solve_wit_28_pure : OSTmr_Task_partial_solve_wit_28_pure.
 Axiom proof_of_OSTmr_Task_partial_solve_wit_28 : OSTmr_Task_partial_solve_wit_28.
 Axiom proof_of_OSTmr_Task_partial_solve_wit_29_pure : OSTmr_Task_partial_solve_wit_29_pure.
 Axiom proof_of_OSTmr_Task_partial_solve_wit_29 : OSTmr_Task_partial_solve_wit_29.
-Axiom proof_of_OSTmr_Task_partial_solve_wit_30_pure : OSTmr_Task_partial_solve_wit_30_pure.
 Axiom proof_of_OSTmr_Task_partial_solve_wit_30 : OSTmr_Task_partial_solve_wit_30.
+Axiom proof_of_OSTmr_Task_partial_solve_wit_31_pure : OSTmr_Task_partial_solve_wit_31_pure.
 Axiom proof_of_OSTmr_Task_partial_solve_wit_31 : OSTmr_Task_partial_solve_wit_31.
 Axiom proof_of_OSTmr_Task_partial_solve_wit_32_pure : OSTmr_Task_partial_solve_wit_32_pure.
 Axiom proof_of_OSTmr_Task_partial_solve_wit_32 : OSTmr_Task_partial_solve_wit_32.
@@ -5432,9 +5224,7 @@ Axiom proof_of_OSTmr_Task_partial_solve_wit_33_pure : OSTmr_Task_partial_solve_w
 Axiom proof_of_OSTmr_Task_partial_solve_wit_33 : OSTmr_Task_partial_solve_wit_33.
 Axiom proof_of_OSTmr_Task_partial_solve_wit_34_pure : OSTmr_Task_partial_solve_wit_34_pure.
 Axiom proof_of_OSTmr_Task_partial_solve_wit_34 : OSTmr_Task_partial_solve_wit_34.
-Axiom proof_of_OSTmr_Task_partial_solve_wit_35_pure : OSTmr_Task_partial_solve_wit_35_pure.
 Axiom proof_of_OSTmr_Task_partial_solve_wit_35 : OSTmr_Task_partial_solve_wit_35.
-Axiom proof_of_OSTmr_Task_partial_solve_wit_36 : OSTmr_Task_partial_solve_wit_36.
 Axiom proof_of_OSTmr_Task_which_implies_wit_1 : OSTmr_Task_which_implies_wit_1.
 Axiom proof_of_OSTmr_Task_which_implies_wit_2 : OSTmr_Task_which_implies_wit_2.
 Axiom proof_of_OSTmr_Task_which_implies_wit_3 : OSTmr_Task_which_implies_wit_3.
@@ -5464,6 +5254,5 @@ Axiom proof_of_OSTmr_Task_which_implies_wit_26 : OSTmr_Task_which_implies_wit_26
 Axiom proof_of_OSTmr_Task_which_implies_wit_27 : OSTmr_Task_which_implies_wit_27.
 Axiom proof_of_OSTmr_Task_which_implies_wit_28 : OSTmr_Task_which_implies_wit_28.
 Axiom proof_of_OSTmr_Task_which_implies_wit_29 : OSTmr_Task_which_implies_wit_29.
-Axiom proof_of_OSTmr_Task_which_implies_wit_30 : OSTmr_Task_which_implies_wit_30.
 
 End VC_Correct.

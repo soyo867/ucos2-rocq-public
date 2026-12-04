@@ -1,23 +1,24 @@
-# Errors and fixes
+# µC/OS-II 的 16 项内核缺陷与修复
 
-本目录保留每个源码修复的 patch 和说明。下面列出公开版本中包含的缺陷类别，详细的触发条件、原始行为和修复位置见对应目录中的 `README.md`。
+这些记录对应 µC/OS-II V2.93.01 的固定单核 ARMv7-A 配置。每条 Issue 给出实际行为、预期行为、修复位置和已有验证记录。
 
-| 模块 | 缺陷与修复摘要 |
-|---|---|
-| Flag abort | 清理等待者时修正链表摘除和状态恢复，避免残留等待关系。 |
-| Flag delete | 删除事件对象前重新验证引用关系，避免失效对象继续被使用。 |
-| Flag pend | Pend 路径重新检查对象和等待状态，避免检查与使用之间的不一致。 |
-| Flag post | Post 唤醒路径修正事件状态和等待者更新顺序。 |
-| Mutex create | 创建过程先完成对象发布，再允许其他路径观察对象。 |
-| Mutex current priority | 优先级变化后使用当前任务的真实优先级，避免使用旧缓存。 |
-| Mutex delete | 删除前重新验证对象状态，避免并发路径使用已失效对象。 |
-| Mutex nested priority | 嵌套互斥锁释放时修正优先级恢复和持锁关系。 |
-| Statistics sampling | 统计采样处理零除数，避免除零和百分比越界。 |
-| Task atomic publication | 任务控制块发布保持为原子可观察状态，避免半初始化任务被调度。 |
-| Task current priority cache | 修改当前任务优先级时同步更新全局当前优先级。 |
-| Task delete saturated lock | 删除任务时修正饱和锁计数，避免临界区状态失衡。 |
-| Task idle protection | 保护空闲任务和保留优先级，避免非法任务选择。 |
-| Task register lookup | 校验任务寄存器索引和配置条件，避免越界访问。 |
-| Task transition safety | 任务状态转换保持等待、就绪和删除路径的一致性。 |
+| 项目编号 | 缺陷与修复记录 |
+| --- | --- |
+| 01 | [#1 OS_TaskStat 使用的除数可能在两次采样之间变为零](https://github.com/soyo867/ucos2-rocq-public/issues/1) |
+| 02 | [#2 OS_TaskStat 的整数转换会让 CPU 使用率超过 100%](https://github.com/soyo867/ucos2-rocq-public/issues/2) |
+| 03 | [#3 OS_TCBInit 会让其他代码查到尚未登记完毕的任务](https://github.com/soyo867/ucos2-rocq-public/issues/3) |
+| 04 | [#4 OSTaskRegGet 和 OSTaskRegSet 未识别无效的任务表项](https://github.com/soyo867/ucos2-rocq-public/issues/4) |
+| 05 | [#5 OSTaskDel 会减掉调用者持有的一层调度锁](https://github.com/soyo867/ucos2-rocq-public/issues/5) |
+| 06 | [#6 用 OS_PRIO_SELF 指定任务时可能绕过空闲任务保护](https://github.com/soyo867/ucos2-rocq-public/issues/6) |
+| 07 | [#7 OSTaskSuspend 有时未识别出被挂起的正是当前任务](https://github.com/soyo867/ucos2-rocq-public/issues/7) |
+| 08 | [#8 OSMutex_RdyAtPrio 调整其他持锁任务时覆盖了当前优先级](https://github.com/soyo867/ucos2-rocq-public/issues/8) |
+| 09 | [#9 嵌套互斥锁释放后可能丢失其他锁仍需要的优先级](https://github.com/soyo867/ucos2-rocq-public/issues/9) |
+| 10 | [#10 OSMutexDel 在没有等待者时可能留下过期的持锁任务优先级](https://github.com/soyo867/ucos2-rocq-public/issues/10) |
+| 11 | [#11 OSFlagPend 在取消等待后重复摘除同一个等待节点](https://github.com/soyo867/ucos2-rocq-public/issues/11) |
+| 12 | [#12 OSFlagPost 会沿用已经失效的事件组类型检查](https://github.com/soyo867/ucos2-rocq-public/issues/12) |
+| 13 | [#13 OSFlagDel 可能将同一事件组重复放入空闲链表](https://github.com/soyo867/ucos2-rocq-public/issues/13) |
+| 14 | [#14 OSFlagPend 可能将等待节点登记到已经回收的事件组](https://github.com/soyo867/ucos2-rocq-public/issues/14) |
+| 15 | [#15 OSTaskChangePrio 修改当前任务时漏更新 OSPrioCur](https://github.com/soyo867/ucos2-rocq-public/issues/15) |
+| 16 | [#16 OSTmr_Task 从应用回调返回后可能沿用失效的链表位置](https://github.com/soyo867/ucos2-rocq-public/issues/16) |
 
-这些摘要用于说明修复方向。公开证明源仍以 `proofs/` 中的 Rocq 文件和固定配置为准。
+[浏览所有已修复的缺陷](https://github.com/soyo867/ucos2-rocq-public/issues?q=is%3Aissue%20is%3Aclosed%20label%3Abug)

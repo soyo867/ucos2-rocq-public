@@ -11,7 +11,7 @@ From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap.
 Require Import SetsClass.SetsClass. Import SetsNotation.
 From SimpleC.SL Require Import Mem SeparationLogic.
 From Ucos2Verify.VC.code.mbox Require Import mbox_del_goal.
-From Ucos2Verify.VC.code.mbox Require Import mbox_del_proof_auto.
+From Ucos2Verify.VC.code.mbox Require Import mbox_del_proof_auto_checked.
 Require Import Logic.LogicGenerator.demo932.Interface.
 Local Open Scope Z_scope.
 Local Open Scope sets.
@@ -469,12 +469,12 @@ Proof.
     unfold mbox_delete_critical, event_delete_critical.
     exists initial; split; [exact Hnode|].
     rewrite (unsigned_last_nbits_eq choice 8 ltac:(cbn; lia)).
-    rewrite (proj2 (Z.eqb_neq _ _) PreH3), (proj2 (Z.eqb_neq _ _) PreH4).
-    split; [rewrite PreH1; reflexivity|reflexivity]. }
+    rewrite (proj2 (Z.eqb_neq _ _) PreH4), (proj2 (Z.eqb_neq _ _) PreH5).
+    split; [rewrite PreH2; reflexivity|reflexivity]. }
   destruct (mbox_del_event_layout sg eid Hprofile Heid) as [_ [_ [_ Hgrpaddr]]].
-  rewrite PreH1 at 1; rewrite Hgrpaddr.
+  rewrite PreH2 at 1; rewrite Hgrpaddr.
   sep_apply_l_atomic (q_post_group_cell_merge sg acquired_2 eid initial Hvalid Hnode).
   Exists active_2 acquired_2.
-  unfold mbox_del_restore_pre; rewrite q_post_masked_equiv; entailer!.
+  unfold mbox_del_restore_pre; rewrite q_post_masked_equiv; entailer!; lia.
 Qed.
 

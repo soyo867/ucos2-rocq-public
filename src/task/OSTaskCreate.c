@@ -51,18 +51,18 @@ INT8U  OSTaskCreate (void   (*task)(void *p_arg),
         return (OS_ERR_PRIO_INVALID);
     }
 #endif
-/*@ task_create_stack_arguments(args, task, p_arg, ptos, prio) &&
-          0 <= prio && prio < 64 &&
+/*@ prio == prio@pre + 0 && task_create_stack_arguments(args, task, p_arg, ptos, prio@pre) &&
+          0 <= prio@pre && prio@pre < 64 &&
           task_create_runtime_call_input(args, call, initial) &&
           task_create_safe(initial, task_create_program(environment, critical, sg, region, args, task_return, lower, upper, LitMap("?"), call, mask), X) &&
           task_return == &OS_TaskReturn && task_create_continuation_pre(environment, critical, saved_local, sg, region, args, task_return,
           lower, old_frame, upper, LitMap("?"), call, mask, initial)
     which implies
-          task_create_runtime_call_input(args, call, initial) &&
-          task_create_stack_arguments(args, task, p_arg, ptos, prio) &&
+          prio == prio@pre && task_create_runtime_call_input(args, call, initial) &&
+          task_create_stack_arguments(args, task, p_arg, ptos, prio@pre) &&
           task == createEntry(args) && p_arg == createArgument(args) && ptos == createStackTop(args) &&
-          prio == createPriority(args) && task_create_options(args) == 0 && task_return == &OS_TaskReturn &&
-          0 <= prio && prio < 64 && task_create_stack_entry(sg, args, LitMap("?"), call, initial) &&
+          prio@pre == createPriority(args) && task_create_options(args) == 0 && task_return == &OS_TaskReturn &&
+          0 <= prio@pre && prio@pre < 64 && task_create_stack_entry(sg, args, LitMap("?"), call, initial) &&
           task_create_stack_buffer_domain(region, args, task_return, lower, old_frame, upper) &&
           task_create_safe(initial, task_create_program(environment, critical, sg, region, args, task_return, lower, upper, LitMap("?"), call, mask), X) &&
           task_tcb_init_continuation_save_input(environment, critical, saved_local, sg, call, mask, initial) *
